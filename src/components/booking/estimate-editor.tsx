@@ -3,12 +3,18 @@
 import { useState } from "react";
 import { Package, Plus, Trash2, Wrench } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { formatPKR } from "@/lib/money";
+import { formatGHS, fromPesewas, toPesewas } from "@/lib/money";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import type { EstimateItemInput } from "@/server/services/workflow";
 
-export type InventoryOption = { id: string; sku: string; name: string; qtyOnHand: number; unitCost: number };
+export type InventoryOption = {
+  id: string;
+  sku: string;
+  name: string;
+  qtyOnHand: number;
+  unitCost: number;
+};
 export type DraftLine = {
   kind: "PART" | "LABOR";
   inventoryItemId?: string | null;
@@ -43,7 +49,9 @@ export function EstimateEditor({
   children: (lines: DraftLine[], valid: boolean) => React.ReactNode;
 }) {
   const [rows, setRows] = useState<Row[]>(() =>
-    initial.length ? initial.map(withKey) : [withKey({ kind: "LABOR", name: "", qty: 1, unitCost: 0 })],
+    initial.length
+      ? initial.map(withKey)
+      : [withKey({ kind: "LABOR", name: "", qty: 1, unitCost: 0 })],
   );
   const byId = new Map(inventory.map((i) => [i.id, i]));
 
@@ -54,14 +62,19 @@ export function EstimateEditor({
   const total = rows.reduce((s, r) => s + (r.qty || 0) * (r.unitCost || 0), 0);
   const valid =
     rows.length > 0 &&
-    rows.every((r) => (r.kind === "PART" ? !!r.inventoryItemId : !!r.name?.trim()) && r.qty >= 1 && r.unitCost >= 0);
+    rows.every(
+      (r) =>
+        (r.kind === "PART" ? !!r.inventoryItemId : !!r.name?.trim()) &&
+        r.qty >= 1 &&
+        r.unitCost >= 0,
+    );
 
   return (
     <div className="space-y-3">
       <div className="hidden grid-cols-[1fr_72px_110px_100px_32px] gap-2 px-1 sm:grid">
         <span className="eyebrow">Item</span>
         <span className="eyebrow text-right">Qty</span>
-        <span className="eyebrow text-right">Unit (PKR)</span>
+        <span className="eyebrow text-right">Unit (GHS)</span>
         <span className="eyebrow text-right">Line</span>
         <span />
       </div>
@@ -79,11 +92,17 @@ export function EstimateEditor({
                 <span
                   className={cn(
                     "grid size-8 shrink-0 place-items-center rounded-md",
-                    r.kind === "PART" ? "bg-signal-cyan/10 text-signal-cyan" : "bg-signal-violet/10 text-signal-violet",
+                    r.kind === "PART"
+                      ? "bg-signal-cyan/10 text-signal-cyan"
+                      : "bg-signal-violet/10 text-signal-violet",
                   )}
                   title={r.kind === "PART" ? "Part" : "Labour"}
                 >
-                  {r.kind === "PART" ? <Package className="size-4" /> : <Wrench className="size-4" />}
+                  {r.kind === "PART" ? (
+                    <Package className="size-4" />
+                  ) : (
+                    <Wrench className="size-4" />
+                  )}
                 </span>
                 {r.kind === "PART" ? (
                   <NativeSelect
@@ -91,7 +110,10 @@ export function EstimateEditor({
                     value={r.inventoryItemId ?? ""}
                     onChange={(e) => {
                       const item = byId.get(e.target.value);
-                      update(r.key, { inventoryItemId: e.target.value, unitCost: item?.unitCost ?? r.unitCost });
+                      update(r.key, {
+                        inventoryItemId: e.target.value,
+                        unitCost: item?.unitCost ?? r.unitCost,
+                      });
                     }}
                     aria-label="Part"
                   >
@@ -117,20 +139,24 @@ export function EstimateEditor({
                 min={1}
                 className="h-9 text-right tabular"
                 value={r.qty}
-                onChange={(e) => update(r.key, { qty: Math.max(0, Math.floor(Number(e.target.value))) })}
+                onChange={(e) =>
+                  update(r.key, { qty: Math.max(0, Math.floor(Number(e.target.value))) })
+                }
                 aria-label="Quantity"
               />
               <Input
                 type="number"
                 min={0}
-                step={50}
+                step="any"
                 className="h-9 text-right tabular"
-                value={r.unitCost}
-                onChange={(e) => update(r.key, { unitCost: Math.max(0, Math.floor(Number(e.target.value))) })}
+                value={fromPesewas(r.unitCost)}
+                onChange={(e) =>
+                  update(r.key, { unitCost: Math.max(0, toPesewas(Number(e.target.value) || 0)) })
+                }
                 aria-label="Unit cost"
               />
               <span className="self-center text-right text-sm text-steel tabular">
-                {formatPKR(r.qty * r.unitCost)}
+                {formatGHS(r.qty * r.unitCost)}
               </span>
               <button
                 type="button"
@@ -154,21 +180,31 @@ export function EstimateEditor({
         <div className="flex gap-2">
           <button
             type="button"
-            onClick={() => setRows((rs) => [...rs, withKey({ kind: "PART", inventoryItemId: "", qty: 1, unitCost: 0 })])}
+            onClick={() =>
+              setRows((rs) => [
+                ...rs,
+                withKey({ kind: "PART", inventoryItemId: "", qty: 1, unitCost: 0 }),
+              ])
+            }
             className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-2.5 text-xs text-steel transition-colors hover:border-signal-cyan/40 hover:text-signal-cyan"
           >
             <Plus className="size-3.5" /> Part
           </button>
           <button
             type="button"
-            onClick={() => setRows((rs) => [...rs, withKey({ kind: "LABOR", name: "", qty: 1, unitCost: 0 })])}
+            onClick={() =>
+              setRows((rs) => [...rs, withKey({ kind: "LABOR", name: "", qty: 1, unitCost: 0 })])
+            }
             className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-2.5 text-xs text-steel transition-colors hover:border-signal-violet/40 hover:text-signal-violet"
           >
             <Plus className="size-3.5" /> Labour
           </button>
         </div>
         <p className="text-sm text-muted-foreground">
-          Total <span className="ml-2 font-display-md text-xl text-foreground tabular">{formatPKR(total)}</span>
+          Total{" "}
+          <span className="ml-2 font-display-md text-xl text-foreground tabular">
+            {formatGHS(total)}
+          </span>
         </p>
       </div>
 

@@ -167,7 +167,7 @@ export function Hero({ shopCount }: { shopCount: number }) {
       {/* ---- Floor line --------------------------------------------------- */}
       <div className="relative mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 pb-6 sm:px-6 short:lg:pb-4">
         <p className="hidden text-xs text-muted-foreground sm:block">
-          BayFlow <span className="text-muted-foreground/40">·</span> book it, track it, drive it
+          Spreeza <span className="text-muted-foreground/40">·</span> book it, track it, drive it
         </p>
         <Link
           href="/#shops"
@@ -177,7 +177,7 @@ export function Hero({ shopCount }: { shopCount: number }) {
           <ArrowDown className="size-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
         </Link>
         <p className="readout hidden text-xs text-muted-foreground/70 sm:block">
-          Lahore &middot; Karachi &middot; Islamabad
+          Accra &middot; Kumasi &middot; Tema
         </p>
       </div>
     </section>

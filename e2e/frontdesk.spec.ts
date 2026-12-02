@@ -19,8 +19,8 @@ let bookingCode: string;
 let callId: string;
 
 test.beforeAll(async ({ baseURL }) => {
-  L = ids().lahore;
-  const roles: Role[] = ["customer", "sana", "sa", "tech", "saKarachi"];
+  L = ids().accra;
+  const roles: Role[] = ["customer", "sana", "sa", "tech", "saKumasi"];
   api = Object.fromEntries(await Promise.all(roles.map(async (r) => [r, await apiAs(r, baseURL!)]))) as typeof api;
 
   // A booking whose estimate (PKR 2,500) is waiting on the customer — the brief's bonus path.
@@ -49,7 +49,7 @@ test("an unanswered customer call is missed and stays inside its shop", async ()
 
   // The shop's advisor can see it ringing; another shop's advisor cannot touch it.
   expect((await api.sa.get(`/api/calls/${callId}`)).status()).toBe(200);
-  const foreign = await api.saKarachi.post(`/api/calls/${callId}/answer`, { data: { answer: "v=0 e2e-answer" } });
+  const foreign = await api.saKumasi.post(`/api/calls/${callId}/answer`, { data: { answer: "v=0 e2e-answer" } });
   expect([403, 404]).toContain(foreign.status());
 
   const missed = await api.customer.post(`/api/calls/${callId}/missed`);

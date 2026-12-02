@@ -1,4 +1,4 @@
-# BayFlow — Manual QA Manual
+# Spreeza — Manual QA Manual
 
 A click-by-click pass over every feature the hackathon brief asks for. Work top to
 bottom; each block builds on the one before it.
@@ -44,11 +44,11 @@ as often as you like.
 
 | # | Do this | Expect | ✓ |
 |---|---|---|---|
-| 0.1 | `pnpm db:demo` | Ends with `✅ Seed complete — 5 shops, 5 Lahore demo bookings + 1 in Karachi.` | [ ] |
+| 0.1 | `pnpm db:demo` | Ends with `✅ Seed complete — 5 shops, 5 Accra demo bookings + 1 in Kumasi.` | [ ] |
 | 0.2 | `pnpm dev` | Starts on `http://localhost:3000`, no errors in the terminal | [ ] |
 | 0.3 | Open `http://localhost:3000` | Landing page renders, no console errors (F12) | [ ] |
 
-**The starting board** — five shops, and in Lahore Auto Care:
+**The starting board** — five shops, and in Accra Auto Care:
 
 | Customer | Vehicle | Plate | Status | Used by |
 |---|---|---|---|---|
@@ -67,12 +67,12 @@ as often as you like.
 | A1 | Load `/` | Hero section renders; the animated bay floor appears | [ ] |
 | A2 | Scroll to the shop grid | **Exactly 5 shops**, no duplicates, no "E2E Motors" | [ ] |
 | A3 | Read one shop card | Shows name, city, rating, services offered | [ ] |
-| A4 | Type `Lahore` in the search box | Grid narrows to Lahore Auto Care | [ ] |
-| A5 | Clear search, filter by city `Karachi` | Only Karachi Motor Works | [ ] |
+| A4 | Type `Accra` in the search box | Grid narrows to Accra Auto Care | [ ] |
+| A5 | Clear search, filter by city `Kumasi` | Only Kumasi Motor Works | [ ] |
 | A6 | Filter by a city with no shop | A graceful empty state, not a blank page or crash | [ ] |
 | A7 | Click the theme toggle | Whole page flips light↔dark; **the logo swaps colour too** | [ ] |
 | A8 | Reload after toggling | Theme persists | [ ] |
-| A9 | Check the browser tab | Favicon is the BayFlow "B", not the Next.js default | [ ] |
+| A9 | Check the browser tab | Favicon is the Spreeza "B", not the Next.js default | [ ] |
 | A10 | DevTools → responsive → 390 px wide | No horizontal scrollbar; nav collapses; cards stack | [ ] |
 | A11 | Click *How it works* / *How a repair flows* | Scrolls to the lifecycle section | [ ] |
 
@@ -84,7 +84,7 @@ Creates **Booking #1**. Use a fresh email you'll remember, e.g. `qa1@test.com`.
 
 | # | Do this | Expect | ✓ |
 |---|---|---|---|
-| B1 | From `/`, click **Lahore Auto Care** | Wizard opens at `/book/shop_lahore` | [ ] |
+| B1 | From `/`, click **Accra Auto Care** | Wizard opens at `/book/shop_accra` | [ ] |
 | B2 | Step 1 — tick **Check engine light** *and* **Oil change** | Multi-select works; both highlighted | [ ] |
 | B3 | Type free-text notes: *"Light came on yesterday, vibrates at idle."* | Accepted | [ ] |
 | B4 | Try **Next** with nothing selected (go back and deselect) | Blocked with a clear message — not a silent no-op | [ ] |
@@ -106,11 +106,11 @@ Creates **Booking #1**. Use a fresh email you'll remember, e.g. `qa1@test.com`.
 |---|---|---|---|
 | C1 | Sign out. Book again with `qa1@test.com` + the **correct** password | Existing account **reused**, no duplicate user | [ ] |
 | C2 | Book again with `qa1@test.com` + a **wrong** password | Clear error; booking **not** created | [ ] |
-| C3 | Log in at `/login` as `customer@bayflow.test` | Lands on the customer portal | [ ] |
-| C4 | Log in as `sa.lahore@bayflow.test` | Lands on the **POS**, not the customer portal | [ ] |
-| C5 | Log in as `owner@bayflow.test` | Lands on the POS with the shop switcher | [ ] |
+| C3 | Log in at `/login` as `customer@spreeza.test` | Lands on the customer portal | [ ] |
+| C4 | Log in as `sa.accra@spreeza.test` | Lands on the **POS**, not the customer portal | [ ] |
+| C5 | Log in as `owner@spreeza.test` | Lands on the POS with the shop switcher | [ ] |
 | C6 | Wrong password on a real account | Rejected; no session created | [ ] |
-| C7 | While logged out, open `/pos/shop_lahore` directly | Redirected to login — **then back to that page** after signing in | [ ] |
+| C7 | While logged out, open `/pos/shop_accra` directly | Redirected to login — **then back to that page** after signing in | [ ] |
 | C8 | Open `/account` while logged out | Redirected to login | [ ] |
 | C9 | Check there is no public staff sign-up | `/signup` creates **owners only**; staff are created by the owner (§4) | [ ] |
 
@@ -118,7 +118,7 @@ Creates **Booking #1**. Use a fresh email you'll remember, e.g. `qa1@test.com`.
 
 ## Block D — Service Advisor: confirm & assign  (§5.2 steps 1–2)
 
-Sign in as `sa.lahore@bayflow.test`.
+Sign in as `sa.accra@spreeza.test`.
 
 | # | Do this | Expect | ✓ |
 |---|---|---|---|
@@ -137,7 +137,7 @@ Sign in as `sa.lahore@bayflow.test`.
 
 ## Block E — Technician: inspect & estimate  (§5.2 steps 3–4, §7.4)
 
-Sign in as `tech.lahore@bayflow.test`.
+Sign in as `tech.accra@spreeza.test`.
 
 | # | Do this | Expect | ✓ |
 |---|---|---|---|
@@ -158,7 +158,7 @@ Sign in as `tech.lahore@bayflow.test`.
 
 This is the **estimate-rejected path** the brief calls out in §7.8. Do not skip it.
 
-**As `sa.lahore`:**
+**As `sa.accra`:**
 
 | # | Do this | Expect | ✓ |
 |---|---|---|---|
@@ -166,7 +166,7 @@ This is the **estimate-rejected path** the brief calls out in §7.8. Do not skip
 | F2 | Edit the labour line down | Allowed; **revision count increments** (§7.5) | [ ] |
 | F3 | Click **Send estimate** | Status → **Awaiting customer** | [ ] |
 
-**As Sana (`sana@bayflow.test`):**
+**As Sana (`sana@spreeza.test`):**
 
 | # | Do this | Expect | ✓ |
 |---|---|---|---|
@@ -174,7 +174,7 @@ This is the **estimate-rejected path** the brief calls out in §7.8. Do not skip
 | F5 | Open the estimate | Itemised parts + labour + total, readable to a non-technical person | [ ] |
 | F6 | Click **Reject estimate**, give a reason | Status → **Estimate rejected**, timestamped | [ ] |
 
-**As `sa.lahore`:**
+**As `sa.accra`:**
 
 | # | Do this | Expect | ✓ |
 |---|---|---|---|
@@ -193,13 +193,13 @@ This is the **estimate-rejected path** the brief calls out in §7.8. Do not skip
 
 ## Block G — Parts & procurement  (§5.2 steps 7–10, §7.6)
 
-**As `sa.lahore`:** assign the parts person.
+**As `sa.accra`:** assign the parts person.
 
 | # | Do this | Expect | ✓ |
 |---|---|---|---|
 | G1 | On Sana's Corolla click **Assign parts person** → Usman | Status → **Parts pending** | [ ] |
 
-**As `parts.lahore@bayflow.test`:**
+**As `parts.accra@spreeza.test`:**
 
 | # | Do this | Expect | ✓ |
 |---|---|---|---|
@@ -227,7 +227,7 @@ This is the **estimate-rejected path** the brief calls out in §7.8. Do not skip
 
 The **QC fail loop** is explicitly required by §7.8.
 
-**As `tech.lahore`:**
+**As `tech.accra`:**
 
 | # | Do this | Expect | ✓ |
 |---|---|---|---|
@@ -238,7 +238,7 @@ The **QC fail loop** is explicitly required by §7.8.
 
 | # | Do this | Expect | ✓ |
 |---|---|---|---|
-| H3 | Window 1 as `qc.lahore`, Window 2 as `qc2.lahore`. Both open **QC queue**. Both click **Pick QC job** on the same job | **First wins** (→ `QC_IN_PROGRESS`); second gets a clear conflict error, **not** a crash (§11 "first to pick locks it") | [ ] |
+| H3 | Window 1 as `qc.accra`, Window 2 as `qc2.accra`. Both open **QC queue**. Both click **Pick QC job** on the same job | **First wins** (→ `QC_IN_PROGRESS`); second gets a clear conflict error, **not** a crash (§11 "first to pick locks it") | [ ] |
 | H4 | As the inspector who did *not* win, try to pass/fail it | Refused — only the claiming inspector may act | [ ] |
 
 **The fail loop, as the winning inspector:**
@@ -247,9 +247,9 @@ The **QC fail loop** is explicitly required by §7.8.
 |---|---|---|---|
 | H5 | Use the checklist / notes field | Present and usable (§7.4) | [ ] |
 | H6 | Click **Fail QC**, create an issue with title + description | Status → **In repair**; an **Issue** record is created | [ ] |
-| H7 | As `tech.lahore`, open the job | The QC issue is **visible to the technician** (§7.4) | [ ] |
+| H7 | As `tech.accra`, open the job | The QC issue is **visible to the technician** (§7.4) | [ ] |
 | H8 | Click **Send to QC** again | Status → **QC pending** — the loop repeats (§5.3) | [ ] |
-| H9 | As `qc.lahore`, pick it and **Pass QC** | Status → **Ready for pick-up** | [ ] |
+| H9 | As `qc.accra`, pick it and **Pass QC** | Status → **Ready for pick-up** | [ ] |
 
 ---
 
@@ -257,7 +257,7 @@ The **QC fail loop** is explicitly required by §7.8.
 
 | # | Do this | Expect | ✓ |
 |---|---|---|---|
-| I1 | As `sa.lahore`, click **Notify customer** | Logged in the audit trail; **status unchanged** | [ ] |
+| I1 | As `sa.accra`, click **Notify customer** | Logged in the audit trail; **status unchanged** | [ ] |
 | I2 | As Sana, check the bell | *Vehicle ready for pick-up* notification (§5.4) | [ ] |
 | I3 | As Sana, click **Complete booking** / *I've collected my car* | Status → **Completed** | [ ] |
 | I4 | Re-open the job page | Audit log shows the **entire** journey, every actor and timestamp | [ ] |
@@ -270,7 +270,7 @@ The **QC fail loop** is explicitly required by §7.8.
 
 ## Block J — Owner: shops, team, services  (§7.2)
 
-Sign in as `owner@bayflow.test` (Fatima — Lahore, Karachi, Islamabad).
+Sign in as `owner@spreeza.test` (Fatima — Accra, Kumasi, Tema).
 
 | # | Do this | Expect | ✓ |
 |---|---|---|---|
@@ -285,7 +285,7 @@ Sign in as `owner@bayflow.test` (Fatima — Lahore, Karachi, Islamabad).
 | J9 | Open **Settings** | Working hours, slot duration, bay capacity — all editable | [ ] |
 | J10 | Change working hours, then re-check the wizard | Available slots change accordingly | [ ] |
 | J11 | Go to `/pos/new`, create a shop (name, address, city, phone, hours, slots) | Created, with its **own** empty team and inventory | [ ] |
-| J12 | Confirm the new shop is independent | No team, services or bookings inherited from Lahore | [ ] |
+| J12 | Confirm the new shop is independent | No team, services or bookings inherited from Accra | [ ] |
 | J13 | Open any role's view as the owner | Owner has full visibility for support (§7.4, §11) | [ ] |
 
 > After J11 run `pnpm db:demo` when you're done with Block J, to drop the test shop.
@@ -298,15 +298,15 @@ This is the test the brief states as a hard acceptance criterion.
 
 | # | Do this | Expect | ✓ |
 |---|---|---|---|
-| K1 | Sign in as `sa.karachi@bayflow.test` | Lands in Karachi Motor Works | [ ] |
-| K2 | Manually navigate to `/pos/shop_lahore` | **403 or 404** — never Lahore's data | [ ] |
-| K3 | In DevTools console, run `fetch('/api/shops/shop_lahore/bookings').then(r=>r.status).then(console.log)` | `403` or `404` | [ ] |
-| K4 | Copy a **Lahore** booking id, open it under the Karachi URL | Not found — ids are not guessable across tenants | [ ] |
-| K5 | As `owner2@bayflow.test` (Hamza), try to reach Fatima's shops | Blocked — owners are scoped to their own shops | [ ] |
-| K6 | As `tech.lahore`, open a job assigned to **another** technician | Blocked (§4: "Technician sees only bookings assigned to them") | [ ] |
-| K7 | As `customer@bayflow.test`, open **another customer's** booking URL | Blocked (§4: "customer only sees their own bookings") | [ ] |
-| K8 | As `tech.lahore`, try an advisor action via the API (e.g. POST a `confirm` transition) | `403` — role guard per transition (§7.5) | [ ] |
-| K9 | As `qc.lahore`, try to allocate parts | `403` | [ ] |
+| K1 | Sign in as `sa.kumasi@spreeza.test` | Lands in Kumasi Motor Works | [ ] |
+| K2 | Manually navigate to `/pos/shop_accra` | **403 or 404** — never Accra's data | [ ] |
+| K3 | In DevTools console, run `fetch('/api/shops/shop_accra/bookings').then(r=>r.status).then(console.log)` | `403` or `404` | [ ] |
+| K4 | Copy a **Accra** booking id, open it under the Kumasi URL | Not found — ids are not guessable across tenants | [ ] |
+| K5 | As `owner2@spreeza.test` (Hamza), try to reach Fatima's shops | Blocked — owners are scoped to their own shops | [ ] |
+| K6 | As `tech.accra`, open a job assigned to **another** technician | Blocked (§4: "Technician sees only bookings assigned to them") | [ ] |
+| K7 | As `customer@spreeza.test`, open **another customer's** booking URL | Blocked (§4: "customer only sees their own bookings") | [ ] |
+| K8 | As `tech.accra`, try an advisor action via the API (e.g. POST a `confirm` transition) | `403` — role guard per transition (§7.5) | [ ] |
+| K9 | As `qc.accra`, try to allocate parts | `403` | [ ] |
 | K10 | POST a transition that is valid for the role but **wrong for the status** (e.g. `passQc` on a `PENDING` booking) | `409 Conflict`, not a 500 | [ ] |
 | K11 | POST a transition with a malformed body | `422` / `400` with a consistent error shape (§9.4) | [ ] |
 
@@ -351,8 +351,8 @@ Two browser windows, microphone allowed in both.
 
 | # | Do this | Expect | ✓ |
 |---|---|---|---|
-| N1 | Window A as `customer@bayflow.test`, open the Honda Civic `LEA-1234` booking | A **call the shop** button is present (§8.1) | [ ] |
-| N2 | Window B as `sa.lahore`, on any POS page | — | [ ] |
+| N1 | Window A as `customer@spreeza.test`, open the Honda Civic `LEA-1234` booking | A **call the shop** button is present (§8.1) | [ ] |
+| N2 | Window B as `sa.accra`, on any POS page | — | [ ] |
 | N3 | Window A: start the call | Window B shows an **incoming-call popup** with Accept / Decline | [ ] |
 | N4 | Accept in B | State → **connected**; two-way audio | [ ] |
 | N5 | Hang up | State → **ended**; duration recorded | [ ] |

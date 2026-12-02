@@ -19,7 +19,7 @@ import { hasShopRole, requireBookingAccess, requireShopAccess } from "@/lib/rbac
 import { availableActions } from "@/lib/booking/state-machine";
 import { STATUS_META } from "@/lib/booking/status-meta";
 import { formatDateTime, formatLongDay, formatTime } from "@/lib/time";
-import { formatPKR } from "@/lib/money";
+import { formatGHS } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { getBookingDetail } from "@/server/queries/bookings";
 import { getStaffOptions } from "@/server/queries/shop";
@@ -217,7 +217,7 @@ export default async function PosBookingPage({ params }: PageProps<"/pos/[shopId
                           {e.customerNote && <span className="text-muted-foreground"> — &ldquo;{e.customerNote}&rdquo;</span>}
                         </span>
                         <span className="flex items-center gap-3">
-                          <span className="tabular text-muted-foreground">{formatPKR(estimateTotal(e.items))}</span>
+                          <span className="tabular text-muted-foreground">{formatGHS(estimateTotal(e.items))}</span>
                           <EstimateStatus status={e.status} />
                         </span>
                       </li>

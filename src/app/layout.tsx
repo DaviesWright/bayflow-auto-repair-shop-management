@@ -23,7 +23,7 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-  title: "BayFlow — see your car move through the shop",
+  title: "Spreeza — see your car move through the shop",
   description:
     "Book a trusted auto repair shop and track your vehicle through every step — from check-in to pick-up. One platform for customers and the whole shop floor.",
 };

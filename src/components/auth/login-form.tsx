@@ -26,12 +26,12 @@ import { Stagger, StaggerItem } from "./stagger";
 
 // Seeded demo accounts (see README / prisma/seed.ts). UI convenience only — no auth logic.
 const DEMO: { label: string; email: string; icon: LucideIcon; lands: string }[] = [
-  { label: "Owner", email: "owner@bayflow.test", icon: Crown, lands: "Three shops" },
-  { label: "Advisor", email: "sa.lahore@bayflow.test", icon: UserRound, lands: "Front desk" },
-  { label: "Technician", email: "tech.lahore@bayflow.test", icon: Wrench, lands: "Your bay" },
-  { label: "Parts", email: "parts.lahore@bayflow.test", icon: Package, lands: "Store room" },
-  { label: "QC", email: "qc.lahore@bayflow.test", icon: ShieldCheck, lands: "Sign-off" },
-  { label: "Customer", email: "customer@bayflow.test", icon: CarFront, lands: "Your car" },
+  { label: "Owner", email: "owner@spreeza.test", icon: Crown, lands: "Three shops" },
+  { label: "Advisor", email: "sa.accra@spreeza.test", icon: UserRound, lands: "Front desk" },
+  { label: "Technician", email: "tech.accra@spreeza.test", icon: Wrench, lands: "Your bay" },
+  { label: "Parts", email: "parts.accra@spreeza.test", icon: Package, lands: "Store room" },
+  { label: "QC", email: "qc.accra@spreeza.test", icon: ShieldCheck, lands: "Sign-off" },
+  { label: "Customer", email: "customer@spreeza.test", icon: CarFront, lands: "Your car" },
 ];
 
 const DEMO_PASSWORD = "password123";
@@ -202,7 +202,7 @@ export function LoginForm({
               <UsersRound className="size-4" />
             </span>
             <div className="min-w-0">
-              <h2 className="text-sm font-medium text-foreground">Exploring BayFlow?</h2>
+              <h2 className="text-sm font-medium text-foreground">Exploring Spreeza?</h2>
               <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                 Use a demo role to explore the workspace.
                 <br />

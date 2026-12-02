@@ -17,13 +17,13 @@ import {
 test.describe.configure({ mode: "serial" });
 
 let api: Record<Role | "anon", APIRequestContext>;
-let L: string; // Lahore shop id
-let K: string; // Karachi shop id
+let L: string; // Accra shop id
+let K: string; // Kumasi shop id
 let svc: Record<string, string>;
 
 test.beforeAll(async ({ baseURL }) => {
-  ({ lahore: L, karachi: K } = ids());
-  const roles: (Role | "anon")[] = ["anon", "owner", "owner2", "sa", "tech", "parts", "qc", "qc2", "saKarachi", "customer", "sana"];
+  ({ accra: L, kumasi: K } = ids());
+  const roles: (Role | "anon")[] = ["anon", "owner", "owner2", "sa", "tech", "parts", "qc", "qc2", "saKumasi", "customer", "sana"];
   api = Object.fromEntries(await Promise.all(roles.map(async (r) => [r, await apiAs(r, baseURL!)]))) as typeof api;
   svc = await serviceIds(api.anon, L);
 });
@@ -74,16 +74,16 @@ test.describe("authentication", () => {
 
 test.describe("tenant isolation (brief §7.1 acceptance)", () => {
   test("a Shop-A staff session gets 403 on Shop-B's bookings", async () => {
-    const res = await api.saKarachi.get(`/api/shops/${L}/bookings`);
+    const res = await api.saKumasi.get(`/api/shops/${L}/bookings`);
     expect(res.status()).toBe(403);
     expect((await res.json()).error.code).toBe("FORBIDDEN");
   });
 
   test("…and 404 when it smuggles a Shop-B booking id through its own shop", async () => {
-    const lahoreBooking = (await (await api.sa.get(`/api/shops/${L}/bookings`)).json()).bookings[0].id;
-    expect((await api.saKarachi.get(`/api/shops/${K}/bookings/${lahoreBooking}`)).status()).toBe(404);
-    expect((await api.saKarachi.get(`/api/shops/${L}/bookings/${lahoreBooking}`)).status()).toBe(403);
-    expect((await act(api.saKarachi, L, lahoreBooking, { action: "cancel" })).status()).toBe(404);
+    const accraBooking = (await (await api.sa.get(`/api/shops/${L}/bookings`)).json()).bookings[0].id;
+    expect((await api.saKumasi.get(`/api/shops/${K}/bookings/${accraBooking}`)).status()).toBe(404);
+    expect((await api.saKumasi.get(`/api/shops/${L}/bookings/${accraBooking}`)).status()).toBe(403);
+    expect((await act(api.saKumasi, L, accraBooking, { action: "cancel" })).status()).toBe(404);
   });
 
   test("an owner only sees their own shops", async () => {
@@ -156,7 +156,7 @@ test.describe("role guards — no role can perform another role's action", () =>
   test("an advisor can't assign a technician from another shop", async () => {
     const id = await newPendingBooking();
     await expectStatus(api.sa, L, id, { action: "confirm" }, 200);
-    const foreign = (await (await api.saKarachi.get(`/api/shops/${K}/team`)).json()).members.find(
+    const foreign = (await (await api.saKumasi.get(`/api/shops/${K}/team`)).json()).members.find(
       (m: { role: string }) => m.role === "TECHNICIAN",
     ).userId;
     await expectStatus(api.sa, L, id, { action: "assignTechnician", technicianId: foreign }, 422);

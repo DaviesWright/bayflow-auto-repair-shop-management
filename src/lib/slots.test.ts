@@ -2,15 +2,15 @@ import { describe, expect, it } from "vitest";
 import { bookableDays, DEFAULT_WORKING_HOURS, isValidSlotStart, slotStartsFor } from "./slots";
 import { formatTime, shopDateKey, shopTime } from "./time";
 
-describe("slot generation (shop time, Asia/Karachi)", () => {
+describe("slot generation (shop time, Africa/Accra)", () => {
   // 2026-10-09 is a Friday, 2026-10-10 a Saturday, 2026-10-11 a Sunday.
-  it("weekday 09:00–18:00 with 60-min slots → 9 slots, first at 09:00 PKT", () => {
+  it("weekday 09:00–18:00 with 60-min slots → 9 slots, first at 09:00 Accra", () => {
     const slots = slotStartsFor(DEFAULT_WORKING_HOURS, "2026-10-09", 60);
     expect(slots).toHaveLength(9);
     expect(formatTime(slots[0])).toBe("09:00");
     expect(formatTime(slots[8])).toBe("17:00");
-    // 09:00 PKT is 04:00 UTC — the stored instant must not depend on the server zone.
-    expect(slots[0].toISOString()).toBe("2026-10-09T04:00:00.000Z");
+    // 09:00 Accra is 09:00 UTC — the stored instant must not depend on the server zone.
+    expect(slots[0].toISOString()).toBe("2026-10-09T09:00:00.000Z");
   });
 
   it("uses Saturday hours and is closed on Sunday", () => {
@@ -31,8 +31,8 @@ describe("slot generation (shop time, Asia/Karachi)", () => {
   });
 
   it("bookableDays: today after closing is not offered; Sunday is closed", () => {
-    // Friday 2026-10-09 at 19:00 PKT (14:00 UTC) — the shop closed at 18:00.
-    const days = bookableDays(DEFAULT_WORKING_HOURS, 60, 3, new Date("2026-10-09T14:00:00Z"));
+    // Friday 2026-10-09 at 19:00 Accra (19:00 UTC) — the shop closed at 18:00.
+    const days = bookableDays(DEFAULT_WORKING_HOURS, 60, 3, new Date("2026-10-09T19:00:00Z"));
     expect(days.map((d) => [d.key, d.weekday, d.open])).toEqual([
       ["2026-10-09", "Fri", false],
       ["2026-10-10", "Sat", true],
@@ -40,8 +40,9 @@ describe("slot generation (shop time, Asia/Karachi)", () => {
     ]);
   });
 
-  it("shopDateKey rolls over at PKT midnight, not UTC midnight", () => {
-    // 2026-10-09 20:30 UTC is already 01:30 on the 10th in Pakistan.
-    expect(shopDateKey(new Date("2026-10-09T20:30:00Z"))).toBe("2026-10-10");
+  it("shopDateKey rolls over at shop midnight", () => {
+    // 2026-10-09 23:30 UTC is still the 9th in Accra; 00:30 UTC on the 10th is the 10th.
+    expect(shopDateKey(new Date("2026-10-09T23:30:00Z"))).toBe("2026-10-09");
+    expect(shopDateKey(new Date("2026-10-10T00:30:00Z"))).toBe("2026-10-10");
   });
 });

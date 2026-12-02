@@ -23,7 +23,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
         <div className="pointer-events-none absolute inset-0 -z-20 bg-ink" aria-hidden />
         <ShopCity className="pointer-events-none absolute inset-0 -z-10 size-full" />
 
-        <Link href="/" aria-label="BayFlow home" className="relative w-fit">
+        <Link href="/" aria-label="Spreeza home" className="relative w-fit">
           <Logo />
         </Link>
 
@@ -49,7 +49,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
 
         <p className="relative mt-auto flex items-center gap-3 pt-4 text-xs text-muted-foreground">
           <span aria-hidden className="h-px w-8 bg-teal" />
-          BayFlow — built for modern repair teams.
+          Spreeza — built for modern repair teams.
         </p>
       </aside>
 
@@ -64,7 +64,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
         />
 
         <header className="flex items-center justify-between gap-4 px-6 py-4 lg:px-10 lg:pt-6 short:lg:pt-4">
-          <Link href="/" aria-label="BayFlow home" className="lg:hidden">
+          <Link href="/" aria-label="Spreeza home" className="lg:hidden">
             <Logo />
           </Link>
           <div className="ml-auto flex items-center gap-3">

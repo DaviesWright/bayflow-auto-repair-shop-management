@@ -1,4 +1,4 @@
-# BayFlow — Build Plan & Sprint Roadmap
+# Spreeza — Build Plan & Sprint Roadmap
 
 **Event:** LoopVerse 3.0 — Web Dev (Virtual) · **Goal:** win the Web Dev track.
 **Team:** 2 devs — **A = Zohaib** · **B = Teammate** (+ Claude as a pair).
@@ -34,7 +34,7 @@ src/
 │  ├─ booking/state-machine.ts        # ★ SINGLE SOURCE OF TRUTH: actions, transitions, who may act
 │  ├─ booking/status-meta.ts          # display only: tones, phases, customer copy
 │  ├─ rbac.ts                         # ★ requireUser / requireShopAccess / requireBookingAccess
-│  ├─ slots.ts, time.ts               # slots from working hours, shop time (Asia/Karachi)
+│  ├─ slots.ts, time.ts               # slots from working hours, shop time (Africa/Accra)
 │  └─ errors.ts, api.ts, page-guard.ts
 ├─ server/
 │  ├─ services/                       # domain logic, explicit Actor, no Next imports (seed reuses it)

@@ -13,7 +13,7 @@ import { prisma } from "@/lib/db";
 import { guard } from "@/lib/page-guard";
 import { hasShopRole, requireShopAccess, type ShopAccess } from "@/lib/rbac";
 import { formatDateTime, formatElapsed, formatLongDay, formatTime } from "@/lib/time";
-import { formatPKR } from "@/lib/money";
+import { formatGHS } from "@/lib/money";
 import { STATUS_META } from "@/lib/booking/status-meta";
 import { DESK_FOR, nextUp, STALL_HOURS } from "@/lib/booking/queue";
 import { listShopBookings, type BookingRow } from "@/server/queries/bookings";
@@ -32,7 +32,7 @@ const QUEUE_SHOWN = 5;
 
 const greeting = () => {
   const h = Number(
-    new Intl.DateTimeFormat("en-GB", { hour: "numeric", timeZone: "Asia/Karachi" }).format(
+    new Intl.DateTimeFormat("en-GB", { hour: "numeric", timeZone: "Africa/Accra" }).format(
       new Date(),
     ),
   );
@@ -62,9 +62,7 @@ export default async function PosHome({ params, searchParams }: PageProps<"/pos/
     canSeeParts
       ? prisma.purchaseOrder.count({ where: { shopId, status: { not: "RECEIVED" } } })
       : Promise.resolve(0),
-    canSeeCalls
-      ? prisma.aiTask.count({ where: { shopId, done: false } })
-      : Promise.resolve(0),
+    canSeeCalls ? prisma.aiTask.count({ where: { shopId, done: false } }) : Promise.resolve(0),
   ]);
 
   const live = rows.filter((b) => b.status !== "COMPLETED" && b.status !== "CANCELLED");
@@ -125,7 +123,7 @@ export default async function PosHome({ params, searchParams }: PageProps<"/pos/
         <div className="panel flex items-start gap-3 border-teal/30 p-4">
           <PartyPopper className="mt-0.5 size-5 text-teal" />
           <div>
-            <p className="text-sm font-medium text-foreground">Your shop is live on BayFlow.</p>
+            <p className="text-sm font-medium text-foreground">Your shop is live on Spreeza.</p>
             <p className="mt-0.5 text-sm text-muted-foreground">
               Next:{" "}
               <Link href={`/pos/${shopId}/team`} className="text-amber-ink hover:underline">
@@ -401,16 +399,16 @@ async function OwnerNumbers({ shopId, live }: { shopId: string; live: BookingRow
   const metrics: Metric[] = [
     {
       label: "Work in the pipeline",
-      value: formatPKR(pipeline),
+      value: formatGHS(pipeline),
       raw: pipeline,
-      unit: "pkr",
+      unit: "ghs",
       hint: `${live.length} active job${live.length === 1 ? "" : "s"}`,
     },
     {
       label: "Revenue collected",
-      value: formatPKR(revenue),
+      value: formatGHS(revenue),
       raw: revenue,
-      unit: "pkr",
+      unit: "ghs",
       tone: "teal",
       hint: `${completed.length} job${completed.length === 1 ? "" : "s"} completed`,
     },
@@ -422,7 +420,12 @@ async function OwnerNumbers({ shopId, live }: { shopId: string; live: BookingRow
           : turnaroundH < 48
             ? `${turnaroundH.toFixed(1)} h`
             : `${(turnaroundH / 24).toFixed(1)} d`,
-      raw: turnaroundH == null ? undefined : turnaroundUnit === "hours" ? turnaroundH : turnaroundH / 24,
+      raw:
+        turnaroundH == null
+          ? undefined
+          : turnaroundUnit === "hours"
+            ? turnaroundH
+            : turnaroundH / 24,
       unit: turnaroundUnit ?? undefined,
       hint: "Booked to collected",
     },
@@ -436,9 +439,9 @@ async function OwnerNumbers({ shopId, live }: { shopId: string; live: BookingRow
     },
     {
       label: "Stock on the shelf",
-      value: formatPKR(stockValue),
+      value: formatGHS(stockValue),
       raw: stockValue,
-      unit: "pkr",
+      unit: "ghs",
       hint: `${inventory.length} part${inventory.length === 1 ? "" : "s"}, ${lowStock} at reorder level`,
       tone: lowStock ? "amber" : "default",
     },

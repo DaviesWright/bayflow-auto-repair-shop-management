@@ -1,4 +1,4 @@
-# BayFlow — Locked Tech Stack 🔒
+# Spreeza — Locked Tech Stack 🔒
 
 > Decided and frozen on **2026-10-09**. Don't swap libraries mid-build without a team agreement — every choice below is one we can *build fast* and *defend in the judges' review*. Versions are the ones actually installed (see `package.json`).
 

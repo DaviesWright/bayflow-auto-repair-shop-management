@@ -98,7 +98,7 @@ export default async function Home() {
                 Shops near you
               </h2>
               <p className="mt-4 max-w-[52ch] text-muted-foreground">
-                Independent garages running on BayFlow. Pick one, describe what&rsquo;s wrong in
+                Independent garages running on Spreeza. Pick one, describe what&rsquo;s wrong in
                 your own words, and take a slot in under a minute.
               </p>
             </div>

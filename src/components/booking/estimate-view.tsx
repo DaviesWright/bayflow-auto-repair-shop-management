@@ -1,6 +1,6 @@
 import { Package, Wrench } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { formatPKR } from "@/lib/money";
+import { formatGHS } from "@/lib/money";
 
 export type EstimateLine = {
   id: string;
@@ -35,11 +35,11 @@ function LineGroup({
               {r.name}
               {r.qty > 1 && (
                 <span className="ml-2 text-xs text-muted-foreground tabular">
-                  {r.qty} × {formatPKR(r.unitCost)}
+                  {r.qty} × {formatGHS(r.unitCost)}
                 </span>
               )}
             </span>
-            <span className="shrink-0 text-steel tabular">{formatPKR(r.qty * r.unitCost)}</span>
+            <span className="shrink-0 text-steel tabular">{formatGHS(r.qty * r.unitCost)}</span>
           </li>
         ))}
       </ul>
@@ -56,7 +56,7 @@ export function EstimateView({ items, className }: { items: EstimateLine[]; clas
       <div className="flex items-baseline justify-between border-t border-line pt-3">
         <span className="text-sm text-muted-foreground">Total</span>
         <span className="font-display-md text-2xl text-foreground tabular">
-          {formatPKR(estimateTotal(items))}
+          {formatGHS(estimateTotal(items))}
         </span>
       </div>
     </div>

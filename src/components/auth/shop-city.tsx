@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useReducedMotion } from "motion/react";
 
 /**
- * The night city behind the sign-in screen: the BayFlow workshop on its corner,
+ * The night city behind the sign-in screen: the Spreeza workshop on its corner,
  * the blocks around it, and amber cars working the streets.
  *
  * Everything is laid out on a flat ground plan (x runs along the shop front,
@@ -606,7 +606,7 @@ export function ShopCity({ className }: { className?: string }) {
             filter="url(#city-neon)"
             style={{ fontFamily: "var(--font-display), ui-sans-serif, system-ui" }}
           >
-            BAYFLOW
+            SPREEZA
           </text>
         </g>
         {/* neon trim along the roofline and the front corner */}

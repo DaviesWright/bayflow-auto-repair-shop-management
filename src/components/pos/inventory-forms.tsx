@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAction } from "@/components/use-action";
+import { toPesewas } from "@/lib/money";
 import { addInventoryItemAction, createRestockOrderAction } from "@/server/actions/shop";
 
 export function AddPartForm({ shopId }: { shopId: string }) {
@@ -31,7 +32,7 @@ export function AddPartForm({ shopId }: { shopId: string }) {
             ["name", "Name", "text"],
             ["qtyOnHand", "Opening stock", "number"],
             ["reorderLevel", "Reorder level", "number"],
-            ["unitCost", "Unit cost (PKR)", "number"],
+            ["unitCost", "Unit cost (GHS)", "number"],
           ] as const
         ).map(([k, label, type]) => (
           <div key={k} className={k === "name" ? "space-y-1.5 sm:col-span-1" : "space-y-1.5"}>
@@ -61,7 +62,7 @@ export function AddPartForm({ shopId }: { shopId: string }) {
                   name: f.name,
                   qtyOnHand: Number(f.qtyOnHand),
                   reorderLevel: Number(f.reorderLevel),
-                  unitCost: Number(f.unitCost),
+                  unitCost: toPesewas(Number(f.unitCost)),
                 }),
               () => {
                 setF(empty);
@@ -119,7 +120,12 @@ export function RestockForm({ shopId, items }: { shopId: string; items: LowItem[
           </li>
         ))}
       </ul>
-      <Input placeholder="Supplier (optional)" value={supplier} onChange={(e) => setSupplier(e.target.value)} className="h-9 max-w-sm" />
+      <Input
+        placeholder="Supplier (optional)"
+        value={supplier}
+        onChange={(e) => setSupplier(e.target.value)}
+        className="h-9 max-w-sm"
+      />
       <div className="flex gap-2">
         <Button
           className="h-9"

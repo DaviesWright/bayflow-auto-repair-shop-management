@@ -118,7 +118,7 @@ export function SiteFooter() {
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line/60 py-6">
           <p className="text-xs text-muted-foreground/70">
-            BayFlow — built for LoopVerse 3.0. A demo platform for independent auto repair shops.
+            Spreeza — built for LoopVerse 3.0. A demo platform for independent auto repair shops.
           </p>
           <Link
             href="#top"
@@ -136,8 +136,8 @@ export function SiteFooter() {
           the hero passes over it once in a while. */}
       <div className="relative mx-auto max-w-6xl px-4 pb-5 sm:px-6 sm:pb-7" aria-hidden>
         <p className="wordmark display relative select-none text-center text-[clamp(3rem,13.2vw,10rem)] leading-[0.95]">
-          <span className="wordmark-base">BayFlow</span>
-          <span className="wordmark-sweep absolute inset-0">BayFlow</span>
+          <span className="wordmark-base">Spreeza</span>
+          <span className="wordmark-sweep absolute inset-0">Spreeza</span>
         </p>
       </div>
     </footer>

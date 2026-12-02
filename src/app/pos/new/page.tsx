@@ -6,7 +6,7 @@ import { Logo } from "@/components/brand/logo";
 import { ShopForm } from "@/components/pos/owner-forms";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 
-export const metadata = { title: "Create a shop — BayFlow" };
+export const metadata = { title: "Create a shop — Spreeza" };
 
 export default async function NewShopPage() {
   const user = await guard(requireUser(), "/pos/new");
@@ -17,7 +17,7 @@ export default async function NewShopPage() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bay-grid opacity-60" aria-hidden />
       <header className="relative border-b border-line/70">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" aria-label="BayFlow home">
+          <Link href="/" aria-label="Spreeza home">
             <Logo />
           </Link>
           <div className="flex items-center gap-4">

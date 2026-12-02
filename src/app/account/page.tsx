@@ -3,7 +3,7 @@ import { CarFront, Plus } from "lucide-react";
 import { guard } from "@/lib/page-guard";
 import { requireUser } from "@/lib/rbac";
 import { formatDateTime } from "@/lib/time";
-import { formatPKR } from "@/lib/money";
+import { formatGHS } from "@/lib/money";
 import { getCustomerBookings } from "@/server/queries/bookings";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/booking/status-badge";
@@ -15,7 +15,7 @@ import { COVER_FALLBACK } from "@/components/marketing/shop-card";
 import { NeedsYouCard } from "@/components/account/needs-you-card";
 import { ActiveBookingCard } from "@/components/account/active-booking-card";
 
-export const metadata = { title: "My bookings — BayFlow" };
+export const metadata = { title: "My bookings — Spreeza" };
 
 export default async function AccountPage() {
   const user = await guard(requireUser(), "/account");
@@ -64,7 +64,7 @@ export default async function AccountPage() {
           coverFallback={COVER_FALLBACK}
           priceLabel={
             b.status === "AWAITING_CUSTOMER" && b.estimates[0]
-              ? formatPKR(estimateTotal(b.estimates[0].items))
+              ? formatGHS(estimateTotal(b.estimates[0].items))
               : null
           }
           delayMs={i * 70}

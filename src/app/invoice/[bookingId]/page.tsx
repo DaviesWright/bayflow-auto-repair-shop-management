@@ -4,13 +4,13 @@ import { ChevronLeft } from "lucide-react";
 import { guard } from "@/lib/page-guard";
 import { requireBookingAccess } from "@/lib/rbac";
 import { formatDateTime, formatLongDay } from "@/lib/time";
-import { formatPKR } from "@/lib/money";
+import { formatGHS } from "@/lib/money";
 import { statusLabel } from "@/lib/booking/status-meta";
 import { getBookingDetail } from "@/server/queries/bookings";
 import { Logo } from "@/components/brand/logo";
 import { PrintButton } from "@/components/booking/print-button";
 
-export const metadata = { title: "Invoice — BayFlow" };
+export const metadata = { title: "Invoice — Spreeza" };
 
 /**
  * Printable invoice / job sheet. Visible to the booking's customer and to staff who can see
@@ -113,7 +113,7 @@ export default async function InvoicePage({ params }: PageProps<"/invoice/[booki
             <tfoot>
               <tr className="[&>td]:pt-4">
                 <td colSpan={3} className="text-right text-muted-foreground">
-                  Parts {formatPKR(sum(parts))} · Labour {formatPKR(sum(labour))}
+                  Parts {formatGHS(sum(parts))} · Labour {formatGHS(sum(labour))}
                 </td>
                 <td />
               </tr>
@@ -121,7 +121,7 @@ export default async function InvoicePage({ params }: PageProps<"/invoice/[booki
                 <td colSpan={3} className="pr-4 text-right font-medium text-foreground">
                   Total
                 </td>
-                <td className="text-right font-display-md text-xl text-foreground tabular">{formatPKR(total)}</td>
+                <td className="text-right font-display-md text-xl text-foreground tabular">{formatGHS(total)}</td>
               </tr>
             </tfoot>
           </table>
@@ -156,8 +156,8 @@ function FragmentRows({
         <tr key={r.id} className="border-b border-line/60 [&>td]:py-2">
           <td className="text-foreground">{r.name}</td>
           <td className="text-right tabular">{r.qty}</td>
-          <td className="text-right text-steel tabular">{formatPKR(r.unitCost)}</td>
-          <td className="text-right text-foreground tabular">{formatPKR(r.qty * r.unitCost)}</td>
+          <td className="text-right text-steel tabular">{formatGHS(r.unitCost)}</td>
+          <td className="text-right text-foreground tabular">{formatGHS(r.qty * r.unitCost)}</td>
         </tr>
       ))}
     </>

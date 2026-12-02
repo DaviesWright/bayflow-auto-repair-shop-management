@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import { formatPKR } from "@/lib/money";
+import { formatGHS } from "@/lib/money";
 import { formatLongDay } from "@/lib/time";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -273,7 +273,7 @@ export function BookingWizard({ shop, services, days, user, vehicles }: WizardPr
                               <span className="flex items-center gap-1">
                                 <Clock className="size-3" /> ~{s.durationMin} min
                               </span>
-                              {s.basePrice != null && <span>from {formatPKR(s.basePrice)}</span>}
+                              {s.basePrice != null && <span>from {formatGHS(s.basePrice)}</span>}
                             </p>
                           </div>
                         </div>
@@ -387,7 +387,7 @@ export function BookingWizard({ shop, services, days, user, vehicles }: WizardPr
                       </>
                     ) : (
                       <>
-                        We&rsquo;ll create your BayFlow account so you can track the repair and approve the estimate. Already
+                        We&rsquo;ll create your Spreeza account so you can track the repair and approve the estimate. Already
                         booked with us?{" "}
                         <Link href={`/login?callbackUrl=/book/${shop.id}`} className="text-amber hover:underline">
                           Sign in
@@ -404,7 +404,7 @@ export function BookingWizard({ shop, services, days, user, vehicles }: WizardPr
                       <Input id="name" className="h-10" autoComplete="name" value={person.name} onChange={(e) => setPerson({ ...person, name: e.target.value })} />
                     </Field>
                     <Field id="phone" label="Phone (optional)">
-                      <Input id="phone" className="h-10" autoComplete="tel" value={person.phone} onChange={(e) => setPerson({ ...person, phone: e.target.value })} placeholder="+92 3xx xxxxxxx" />
+                      <Input id="phone" className="h-10" autoComplete="tel" value={person.phone} onChange={(e) => setPerson({ ...person, phone: e.target.value })} placeholder="+233 24 xxx xxxx" />
                     </Field>
                     <Field id="email" label="Email" error={err("email")}>
                       <Input id="email" type="email" className="h-10" autoComplete="email" value={person.email} onChange={(e) => setPerson({ ...person, email: e.target.value })} />
@@ -562,7 +562,7 @@ export function BookingWizard({ shop, services, days, user, vehicles }: WizardPr
                   {selected.map((s) => (
                     <li key={s.id} className="flex justify-between gap-2 text-foreground">
                       <span>{s.name}</span>
-                      {s.basePrice != null && <span className="text-steel tabular">{formatPKR(s.basePrice)}</span>}
+                      {s.basePrice != null && <span className="text-steel tabular">{formatGHS(s.basePrice)}</span>}
                     </li>
                   ))}
                 </ul>
@@ -585,7 +585,7 @@ export function BookingWizard({ shop, services, days, user, vehicles }: WizardPr
                 <span className="text-muted-foreground">
                   Starting from{duration ? ` · ~${Math.round(duration / 15) * 15} min` : ""}
                 </span>
-                <span className="font-display-md text-lg text-foreground tabular">{formatPKR(fromPrice)}</span>
+                <span className="font-display-md text-lg text-foreground tabular">{formatGHS(fromPrice)}</span>
               </div>
             )}
             <p className="flex items-start gap-2 rounded-lg bg-surface-2/70 p-3 text-xs text-muted-foreground">

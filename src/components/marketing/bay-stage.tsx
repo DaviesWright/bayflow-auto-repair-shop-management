@@ -10,7 +10,7 @@ import { useReducedMotion } from "motion/react";
  * Beck rule), joined by roads with dashed centrelines. Cars enter at the kerb,
  * park in each bay in turn and leave at the top right.
  *
- * The two loops are the point. BayFlow's state machine has exactly two ways a
+ * The two loops are the point. Spreeza's state machine has exactly two ways a
  * job can go backwards — `failQc` sends a car from quality control back to the
  * repair bay, and a declined estimate sends it back to the front desk — so
  * those are the two bypasses on the map, and cars really do take them. The

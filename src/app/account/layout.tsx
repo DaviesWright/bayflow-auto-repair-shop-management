@@ -21,7 +21,7 @@ export default async function AccountLayout({ children }: LayoutProps<"/account"
       <header className="sticky top-0 z-40 border-b border-line/70 bg-ink/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex items-center gap-6">
-            <Link href="/" aria-label="BayFlow home">
+            <Link href="/" aria-label="Spreeza home">
               <Logo />
             </Link>
             <nav className="hidden items-center gap-5 text-sm text-muted-foreground sm:flex">

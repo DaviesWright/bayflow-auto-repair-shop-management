@@ -19,14 +19,46 @@ import { LAST_STAGE, MILESTONES, milestoneFor, useLiveJob } from "./live-job";
 const TASK: Record<number, { title: string; detail: string; image: string | null }> = {
   0: { title: "Booking received", detail: "Waiting for the front desk to confirm", image: null },
   1: { title: "Confirmed", detail: "Finding a technician with a free bay", image: null },
-  2: { title: "Assigned to a bay", detail: "Tariq M. is taking the car in", image: IMAGES.lifecycle[1] },
-  3: { title: "Engine diagnostics", detail: "Checking fault codes and sensor data", image: IMAGES.lifecycle[2] },
-  4: { title: "Estimate written", detail: "Every part and hour itemised for you", image: IMAGES.lifecycle[3] },
-  5: { title: "Estimate approved", detail: "You approved it from your phone", image: IMAGES.lifecycle[3] },
-  6: { title: "Parts allocated", detail: "Reserved from the shelf against this job", image: IMAGES.lifecycle[4] },
-  7: { title: "Repair underway", detail: "Coil pack and oil service in bay 3", image: IMAGES.lifecycle[4] },
-  8: { title: "Road test and sign-off", detail: "A second inspector checks the work", image: IMAGES.lifecycle[5] },
-  9: { title: "Ready for pick-up", detail: "Signed off by Sana K. — come and collect", image: IMAGES.lifecycle[6] },
+  2: {
+    title: "Assigned to a bay",
+    detail: "Tariq M. is taking the car in",
+    image: IMAGES.lifecycle[1],
+  },
+  3: {
+    title: "Engine diagnostics",
+    detail: "Checking fault codes and sensor data",
+    image: IMAGES.lifecycle[2],
+  },
+  4: {
+    title: "Estimate written",
+    detail: "Every part and hour itemised for you",
+    image: IMAGES.lifecycle[3],
+  },
+  5: {
+    title: "Estimate approved",
+    detail: "You approved it from your phone",
+    image: IMAGES.lifecycle[3],
+  },
+  6: {
+    title: "Parts allocated",
+    detail: "Reserved from the shelf against this job",
+    image: IMAGES.lifecycle[4],
+  },
+  7: {
+    title: "Repair underway",
+    detail: "Coil pack and oil service in bay 3",
+    image: IMAGES.lifecycle[4],
+  },
+  8: {
+    title: "Road test and sign-off",
+    detail: "A second inspector checks the work",
+    image: IMAGES.lifecycle[5],
+  },
+  9: {
+    title: "Ready for pick-up",
+    detail: "Signed off by Sana K. — come and collect",
+    image: IMAGES.lifecycle[6],
+  },
 };
 
 /**
@@ -70,11 +102,7 @@ export function JobCard() {
   const task = TASK[stage];
   const current = milestoneFor(stage);
   const progress = Math.round(((stage + 1) / BOOKING_STAGES.length) * 100);
-  const clock = [
-    Math.floor(elapsed / 3600),
-    Math.floor((elapsed % 3600) / 60),
-    elapsed % 60,
-  ]
+  const clock = [Math.floor(elapsed / 3600), Math.floor((elapsed % 3600) / 60), elapsed % 60]
     .map((n) => String(n).padStart(2, "0"))
     .join(":");
 
@@ -172,9 +200,9 @@ export function JobCard() {
               <Wrench className="size-4" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[0.8rem] text-foreground">Lahore Auto Care</span>
+              <span className="block truncate text-[0.8rem] text-foreground">Accra Auto Care</span>
               <span className="block truncate text-[0.68rem] text-muted-foreground">
-                Certified workshop &middot; Lahore
+                Certified workshop &middot; Accra
               </span>
             </span>
             <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
@@ -236,7 +264,7 @@ export function JobCard() {
             {[
               ["Stage", `${String(stage + 1).padStart(2, "0")}/${BOOKING_STAGES.length}`],
               ["On the job", clock],
-              ["Estimate", stage >= 4 ? "PKR 18,400" : "—"],
+              ["Estimate", stage >= 4 ? "GHS 18,400.00" : "—"],
             ].map(([label, value]) => (
               <div key={label}>
                 <dt className="text-[0.66rem] text-muted-foreground">{label}</dt>

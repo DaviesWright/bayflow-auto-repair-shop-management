@@ -1,11 +1,11 @@
 /**
- * Shop-local time. Every shop is in Pakistan (Asia/Karachi, UTC+05:00, no DST), so
+ * Shop-local time. Every shop is in Ghana (Africa/Accra, UTC+00:00, no DST), so
  * slot math uses a fixed offset and display always formats in the shop zone — never
  * the server's zone (Vercel runs in UTC).
  */
-export const SHOP_TZ = "Asia/Karachi";
-const OFFSET = "+05:00";
-const OFFSET_MS = 5 * 60 * 60 * 1000;
+export const SHOP_TZ = "Africa/Accra";
+const OFFSET = "+00:00";
+const OFFSET_MS = 0; // Africa/Accra is UTC+0 year-round
 
 export type DayKey = "sun" | "mon" | "tue" | "wed" | "thu" | "fri" | "sat";
 const DAY_KEYS: DayKey[] = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];

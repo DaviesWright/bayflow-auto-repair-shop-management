@@ -8,7 +8,7 @@ setup("sign in every demo role", async ({ browser }) => {
   fs.mkdirSync(AUTH_DIR, { recursive: true });
 
   const shopFromUrl = (url: string) => new URL(url).pathname.split("/")[2];
-  const found: Partial<Record<"lahore" | "karachi", string>> = {};
+  const found: Partial<Record<"accra" | "kumasi", string>> = {};
 
   for (const role of Object.keys(ACCOUNTS) as Role[]) {
     const ctx = await browser.newContext();
@@ -20,8 +20,8 @@ setup("sign in every demo role", async ({ browser }) => {
     } else {
       await expect(page).toHaveURL(/\/pos\//);
     }
-    if (role === "sa") found.lahore = shopFromUrl(page.url());
-    if (role === "saKarachi") found.karachi = shopFromUrl(page.url());
+    if (role === "sa") found.accra = shopFromUrl(page.url());
+    if (role === "saKumasi") found.kumasi = shopFromUrl(page.url());
     await ctx.storageState({ path: statePath(role) });
     await ctx.close();
   }
@@ -31,13 +31,13 @@ setup("sign in every demo role", async ({ browser }) => {
     baseURL: setup.info().project.use.baseURL,
     storageState: statePath("sa"),
   });
-  const res = await api.get(`/api/shops/${found.lahore}/team`);
+  const res = await api.get(`/api/shops/${found.accra}/team`);
   expect(res.ok(), await res.text()).toBeTruthy();
   const { members } = (await res.json()) as { members: { userId: string; email: string; role: string }[] };
   const idOf = (email: string) => members.find((m) => m.email === email)!.userId;
   saveIds({
-    lahore: found.lahore!,
-    karachi: found.karachi!,
+    accra: found.accra!,
+    kumasi: found.kumasi!,
     techId: idOf(ACCOUNTS.tech),
     partsId: idOf(ACCOUNTS.parts),
   });

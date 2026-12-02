@@ -14,7 +14,7 @@ export default function NotFound() {
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-ink/50" aria-hidden />
       <div className="pointer-events-none absolute inset-0 bay-grid" aria-hidden />
       <div className="relative max-w-md text-center">
-        <Link href="/" className="inline-flex" aria-label="BayFlow home">
+        <Link href="/" className="inline-flex" aria-label="Spreeza home">
           <Logo />
         </Link>
         <p className="eyebrow mt-10">Error 404</p>

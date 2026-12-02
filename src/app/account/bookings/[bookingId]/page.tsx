@@ -15,7 +15,7 @@ import { requireBookingAccess } from "@/lib/rbac";
 import { availableActions } from "@/lib/booking/state-machine";
 import { STATUS_META, TONE_CLASS } from "@/lib/booking/status-meta";
 import { formatDateTime, formatLongDay, formatTime } from "@/lib/time";
-import { formatPKR } from "@/lib/money";
+import { formatGHS } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { getBookingDetail } from "@/server/queries/bookings";
 import { StatusBadge } from "@/components/booking/status-badge";
@@ -121,7 +121,7 @@ export default async function CustomerBookingPage({
                   <p className="text-sm text-muted-foreground">
                     No work starts until you approve. Your decision is time-stamped and shared with the shop.
                   </p>
-                  <EstimateDecision bookingId={b.id} total={formatPKR(total)} />
+                  <EstimateDecision bookingId={b.id} total={formatGHS(total)} />
                 </div>
               )}
             </section>

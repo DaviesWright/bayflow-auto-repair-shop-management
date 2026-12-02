@@ -15,13 +15,13 @@ test.setTimeout(15 * 60_000);
 const run = Date.now().toString(36).toUpperCase();
 const customer = {
   name: "Ahmed E2E",
-  email: `e2e.${run.toLowerCase()}@bayflow.test`,
+  email: `e2e.${run.toLowerCase()}@spreeza.test`,
   password: `e2e-pass-${run}`,
 };
 const COIL = { sku: `E2E-COIL-${run}`, name: `E2E ignition coil ${run}` };
 
 test("full booking lifecycle across every role", async ({ browser, baseURL }) => {
-  const { lahore: L } = ids();
+  const { accra: L } = ids();
   const sa = await apiAs("sa", baseURL!);
   const partsApi = await apiAs("parts", baseURL!);
   const status = async (id: string) =>
@@ -173,7 +173,7 @@ test("full booking lifecycle across every role", async ({ browser, baseURL }) =>
     await expect(nextUp(parts.page, "Check stock")).toBeVisible();
     await pos(parts.page, bookingId);
     await expect(parts.page.getByText("Short 2")).toBeVisible();
-    await parts.page.getByPlaceholder(/Supplier/).fill("Honda Parts Lahore");
+    await parts.page.getByPlaceholder(/Supplier/).fill("Honda Parts Accra");
     await parts.page.getByRole("button", { name: "Reserve stock & order missing parts" }).click();
     await waitFor(bookingId, "PARTS_ORDERED");
     expect((await stock("FILT-OIL")).qtyOnHand).toBe(filterBefore.qtyOnHand - 1); // filter reserved

@@ -1,4 +1,4 @@
-# BayFlow — image prompts
+# Spreeza — image prompts
 
 Every image is **optional**. Save a generated file at the path shown and it appears on the site automatically; if a file is missing, the existing design is shown instead (see `src/lib/images.ts`).
 
@@ -9,27 +9,27 @@ Tips: paste each prompt into a **new chat** on its own. Photos → WebP (~80% qu
 | # | File | Size | Ratio |
 |---|---|---|---|
 | 1 | `public/images/hero-bay.webp` | 2400×1400 | 16:9 |
-| 2–6 | `public/images/shops/{lahore,karachi,islamabad,rawalpindi,faisalabad}.webp` | 1200×750 | 16:10 |
+| 2–6 | `public/images/shops/{accra,kumasi,tema,takoradi,capecoast}.webp` | 1200×750 | 16:10 |
 | 7 | `public/images/shops/default.webp` | 1200×750 | 16:10 |
 | 8 | `public/images/auth-panel.webp` | 1200×1600 | 3:4 |
 
 **1 · hero-bay.webp**
-> Generate a new image, 2400x1400 pixels, 16:9 wide landscape format. A cinematic, photorealistic photo inside a modern, clean car repair workshop in Pakistan at dusk. A silver sedan is lifted on a two-post car lift on the right side of the frame. Dark polished concrete floor with soft reflections, long LED strip lights on the ceiling, and one warm orange work light glowing from the left. A tool wall is softly blurred in the background. The left one-third of the image is dark and empty, leaving space for a website headline. Moody dark grey and steel colours with a warm orange accent, soft haze in the air, shallow depth of field, premium car magazine photography. No people, no text, no logos, no readable number plates.
+> Generate a new image, 2400x1400 pixels, 16:9 wide landscape format. A cinematic, photorealistic photo inside a modern, clean car repair workshop in Ghana at dusk. A silver sedan is lifted on a two-post car lift on the right side of the frame. Dark polished concrete floor with soft reflections, long LED strip lights on the ceiling, and one warm orange work light glowing from the left. A tool wall is softly blurred in the background. The left one-third of the image is dark and empty, leaving space for a website headline. Moody dark grey and steel colours with a warm orange accent, soft haze in the air, shallow depth of field, premium car magazine photography. No people, no text, no logos, no readable number plates.
 
-**2 · shops/lahore.webp**
-> Generate a new image, 1200x750 pixels, 16:10 landscape format. A photorealistic photo of the outside of a clean, family-run car repair workshop on a tree-lined commercial street in Gulberg, Lahore, Pakistan, in the early evening. Two large garage doors are open, with warm orange light shining out from inside onto the footpath. A white Japanese hatchback is parked in front. Brick and plaster front with a small Mughal-style arch above the entrance. Neat, professional and welcoming. Soft cinematic light, shallow depth of field, premium magazine photography. The shop signboard is completely blank. No text, no logos, no readable number plates, no recognisable faces.
+**2 · shops/accra.webp**
+> Generate a new image, 1200x750 pixels, 16:10 landscape format. A photorealistic photo of the outside of a clean, family-run car repair workshop on a tree-lined commercial street in Gulberg, Accra, Ghana, in the early evening. Two large garage doors are open, with warm orange light shining out from inside onto the footpath. A white Japanese hatchback is parked in front. Brick and plaster front with a small Mughal-style arch above the entrance. Neat, professional and welcoming. Soft cinematic light, shallow depth of field, premium magazine photography. The shop signboard is completely blank. No text, no logos, no readable number plates, no recognisable faces.
 
-**3 · shops/karachi.webp**
-> Generate a new image, 1200x750 pixels, 16:10 landscape format. A photorealistic photo of a busy but well-organised car repair workshop in Karachi, Pakistan, on a bright sunny day with a light coastal haze. A palm tree is at the edge of the frame. A mechanic in a plain dark grey uniform, seen from behind, is checking under the bonnet of a silver SUV. An AC service machine stands on a trolley nearby. Concrete and steel building, blue sky, a warm orange light inside the bay. Premium magazine photography, shallow depth of field. The signboard is blank. No text, no logos, no readable number plates, no recognisable faces.
+**3 · shops/kumasi.webp**
+> Generate a new image, 1200x750 pixels, 16:10 landscape format. A photorealistic photo of a busy but well-organised car repair workshop in Kumasi, Ghana, on a bright sunny day with a light coastal haze. A palm tree is at the edge of the frame. A mechanic in a plain dark grey uniform, seen from behind, is checking under the bonnet of a silver SUV. An AC service machine stands on a trolley nearby. Concrete and steel building, blue sky, a warm orange light inside the bay. Premium magazine photography, shallow depth of field. The signboard is blank. No text, no logos, no readable number plates, no recognisable faces.
 
-**4 · shops/islamabad.webp**
-> Generate a new image, 1200x750 pixels, 16:10 landscape format. A photorealistic photo of a modern glass-fronted car service centre in Islamabad, Pakistan, with green Margalla hills softly visible behind it in crisp morning light. Through the glass you can see a shiny light grey floor and a dark sedan raised on a car lift inside. Minimal, premium, dealership-style feel with cool steel tones and one warm orange accent light. Premium magazine photography, shallow depth of field. No people, no text, no logos, no readable number plates.
+**4 · shops/tema.webp**
+> Generate a new image, 1200x750 pixels, 16:10 landscape format. A photorealistic photo of a modern glass-fronted car service centre in Tema, Ghana, with green Margalla hills softly visible behind it in crisp morning light. Through the glass you can see a shiny light grey floor and a dark sedan raised on a car lift inside. Minimal, premium, dealership-style feel with cool steel tones and one warm orange accent light. Premium magazine photography, shallow depth of field. No people, no text, no logos, no readable number plates.
 
-**5 · shops/rawalpindi.webp**
-> Generate a new image, 1200x750 pixels, 16:10 landscape format. A photorealistic photo inside a tyre and tuning shop in Rawalpindi, Pakistan. Tyres neatly stacked on steel racks forming a clean repeating pattern; in the foreground a wheel-balancing machine with a shiny alloy wheel mounted on it. Warm orange task lighting against a darker, moody grey background. Tidy and professional. Shallow depth of field, premium magazine photography. No people, no text, no logos, no writing on the tyres.
+**5 · shops/takoradi.webp**
+> Generate a new image, 1200x750 pixels, 16:10 landscape format. A photorealistic photo inside a tyre and tuning shop in Takoradi, Ghana. Tyres neatly stacked on steel racks forming a clean repeating pattern; in the foreground a wheel-balancing machine with a shiny alloy wheel mounted on it. Warm orange task lighting against a darker, moody grey background. Tidy and professional. Shallow depth of field, premium magazine photography. No people, no text, no logos, no writing on the tyres.
 
-**6 · shops/faisalabad.webp**
-> Generate a new image, 1200x750 pixels, 16:10 landscape format. A photorealistic close-up photo in an engine repair workshop in Faisalabad, Pakistan. A mechanic's gloved hands working inside the open engine bay of a white sedan; a tablet resting on the car shows simple coloured graphs only; a tidy red toolbox softly blurred in the background. Dark grey moody tones with one warm orange work light on the engine. Shallow depth of field, premium magazine photography. No faces, no text, no numbers on screens, no logos.
+**6 · shops/capecoast.webp**
+> Generate a new image, 1200x750 pixels, 16:10 landscape format. A photorealistic close-up photo in an engine repair workshop in Cape Coast, Ghana. A mechanic's gloved hands working inside the open engine bay of a white sedan; a tablet resting on the car shows simple coloured graphs only; a tidy red toolbox softly blurred in the background. Dark grey moody tones with one warm orange work light on the engine. Shallow depth of field, premium magazine photography. No faces, no text, no numbers on screens, no logos.
 
 **7 · shops/default.webp**
 > Generate a new image, 1200x750 pixels, 16:10 landscape format. A photorealistic photo of an empty, clean, modern car repair bay. A two-post car lift lowered to the floor, dark polished concrete floor, a tool cabinet against the wall lit by a warm orange accent light, LED strip lights on the ceiling. Calm and inviting, wide composition, dark grey and steel colours, soft haze, premium magazine photography. No people, no cars, no text, no logos.
