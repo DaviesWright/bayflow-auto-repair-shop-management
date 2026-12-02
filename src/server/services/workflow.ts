@@ -2,7 +2,7 @@ import { z } from "zod";
 import { actsAs, type Actor } from "@/lib/booking/state-machine";
 import { conflict, forbidden, invalid, isAppError } from "@/lib/errors";
 import { prisma } from "@/lib/db";
-import { formatPKR } from "@/lib/money";
+import { formatGHS } from "@/lib/money";
 import {
   advisorIds,
   customerHref,
@@ -105,7 +105,7 @@ export async function startInspection(actor: Actor, input: Ref) {
   });
 }
 
-const money = z.coerce.number().int("Use whole rupees").min(0).max(10_000_000);
+const money = z.coerce.number().int("Use whole pesewas").min(0).max(1_000_000_000);
 export const estimateItemSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("PART"),
@@ -221,12 +221,12 @@ export async function submitEstimate(
       action: "submitEstimate",
       actor,
       booking: b,
-      note: input.note || `Estimate ${formatPKR(total)}`,
+      note: input.note || `Estimate ${formatGHS(total)}`,
     });
     await notify(tx, {
       userIds: await advisorIds(tx, input.shopId),
       type: "ESTIMATE_SUBMITTED",
-      message: `Estimate for ${b.code} is ready for review (${formatPKR(total)})`,
+      message: `Estimate for ${b.code} is ready for review (${formatGHS(total)})`,
       bookingId: b.id,
       href: staffHref(input.shopId, b.id),
       exceptUserId: actor.userId,
@@ -257,13 +257,13 @@ export async function sendEstimate(
       action: "sendEstimate",
       actor,
       booking: b,
-      note: input.note || `Sent estimate v${est.revision} — ${formatPKR(total)}`,
+      note: input.note || `Sent estimate v${est.revision} — ${formatGHS(total)}`,
     });
     await tx.estimate.update({ where: { id: est.id }, data: { status: "SENT", sentAt: new Date() } });
     await notify(tx, {
       userIds: [b.customerId],
       type: "ESTIMATE_SENT",
-      message: `Your estimate for ${b.code} is ready: ${formatPKR(total)}. Please review it.`,
+      message: `Your estimate for ${b.code} is ready: ${formatGHS(total)}. Please review it.`,
       bookingId: b.id,
       href: customerHref(b.id),
     });
@@ -288,7 +288,7 @@ export async function respondToEstimate(
       action: approve ? "approveEstimate" : "rejectEstimate",
       actor,
       booking: b,
-      note: approve ? `Approved ${formatPKR(total)}` : reason || "Estimate rejected",
+      note: approve ? `Approved ${formatGHS(total)}` : reason || "Estimate rejected",
     });
     await tx.estimate.update({
       where: { id: est.id },
@@ -302,7 +302,7 @@ export async function respondToEstimate(
       userIds: await advisorIds(tx, input.shopId),
       type: approve ? "ESTIMATE_APPROVED" : "ESTIMATE_REJECTED",
       message: approve
-        ? `Customer approved the estimate for ${b.code} (${formatPKR(total)})`
+        ? `Customer approved the estimate for ${b.code} (${formatGHS(total)})`
         : `Customer rejected the estimate for ${b.code}${reason ? `: “${reason}”` : ""}`,
       bookingId: b.id,
       href: staffHref(input.shopId, b.id),

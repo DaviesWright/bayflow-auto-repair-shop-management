@@ -24,7 +24,7 @@ export function SignupForm() {
     <Stagger className="w-full max-w-[34rem] shorter:[zoom:0.84]">
       <StaggerItem>
         <p className="text-[0.68rem] font-medium tracking-[0.2em] text-teal-ink uppercase">
-          New to BayFlow
+          New to Spreeza
         </p>
         <h1 className="display mt-3 text-[clamp(1.9rem,2.8vw,2.75rem)] leading-none text-foreground">
           Put your shop on the board

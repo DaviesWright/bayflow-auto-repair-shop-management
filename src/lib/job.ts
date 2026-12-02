@@ -1,4 +1,4 @@
-// GarageBuddy job semantics on top of bayflow bookings. Pure functions, no I/O.
+// GarageBuddy job semantics on top of spreeza bookings. Pure functions, no I/O.
 // Money is integer pesewas (GHS minor units). Callers must pass pesewas.
 import type { BookingStatus } from "@prisma/client";
 
@@ -31,6 +31,21 @@ export type JobLine = {
   discount: number; // pesewas, total for the line
   costPrice?: number | null; // pesewas per unit, what the shop paid
 };
+
+/**
+ * Timestamps implied by a status change. startedAt is set the first time the job enters
+ * IN_PROGRESS; completedAt when it reaches COMPLETED. Existing values are never overwritten.
+ */
+export function jobTimestampPatch(
+  current: { startedAt: Date | null; completedAt: Date | null },
+  to: BookingStatus,
+  now: Date,
+): { startedAt?: Date; completedAt?: Date } {
+  const patch: { startedAt?: Date; completedAt?: Date } = {};
+  if (JOB_STATUS_OF[to] === "IN_PROGRESS" && !current.startedAt) patch.startedAt = now;
+  if (to === "COMPLETED" && !current.completedAt) patch.completedAt = now;
+  return patch;
+}
 
 /** qty * unitCost - discount, never below zero. */
 export function lineTotal(line: JobLine): number {

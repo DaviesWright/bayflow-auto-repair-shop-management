@@ -3,7 +3,7 @@ import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
 import { guard } from "@/lib/page-guard";
 import { requireShopAccess } from "@/lib/rbac";
 import { cn } from "@/lib/utils";
-import { formatPKR } from "@/lib/money";
+import { formatGHS } from "@/lib/money";
 import { formatRelative } from "@/lib/time";
 import { getInventory, getRecentMovements } from "@/server/queries/shop";
 import { PageHeader, Stat } from "@/components/pos/page-header";
@@ -55,7 +55,7 @@ export default async function InventoryPage({ params }: PageProps<"/pos/[shopId]
         <Stat label="Parts" value={rows.length} />
         <Stat label="Low or out" value={low.length} tone={low.length ? "amber" : "default"} />
         <Stat label="Reserved for jobs" value={rows.reduce((s, r) => s + r.reserved, 0)} />
-        <Stat label="Stock value" value={formatPKR(value)} />
+        <Stat label="Stock value" value={formatGHS(value)} />
       </div>
 
       <div className="panel overflow-x-auto">
@@ -83,7 +83,7 @@ export default async function InventoryPage({ params }: PageProps<"/pos/[shopId]
                 <td className="text-right text-steel tabular">{r.reserved || "—"}</td>
                 <td className="text-right text-steel tabular">{r.onOrder || "—"}</td>
                 <td className="text-right text-muted-foreground tabular">{r.reorderLevel}</td>
-                <td className="text-right text-steel tabular">{formatPKR(r.unitCost)}</td>
+                <td className="text-right text-steel tabular">{formatGHS(r.unitCost)}</td>
                 <td className="text-right">
                   {r.qtyOnHand === 0 ? (
                     <span className="rounded-full border border-signal-red/30 px-2 py-px text-[11px] text-signal-red">out</span>

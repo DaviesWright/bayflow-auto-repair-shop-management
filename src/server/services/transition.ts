@@ -9,6 +9,7 @@ import {
   type Party,
 } from "@/lib/booking/state-machine";
 import { AppError, conflict, notFound } from "@/lib/errors";
+import { jobTimestampPatch } from "@/lib/job";
 import type { Tx } from "./common";
 
 const BOOKING_REF_SELECT = {
@@ -21,6 +22,8 @@ const BOOKING_REF_SELECT = {
   partsPersonId: true,
   qcInspectorId: true,
   slotId: true,
+  startedAt: true,
+  completedAt: true,
 } as const;
 
 export type LockedBooking = BookingRef & {
@@ -28,6 +31,8 @@ export type LockedBooking = BookingRef & {
   code: string;
   shopId: string;
   slotId: string | null;
+  startedAt: Date | null;
+  completedAt: Date | null;
 };
 
 /** Load a booking scoped to its shop — an ID from another tenant is "not found". */
@@ -79,7 +84,11 @@ export async function transition(
 
   const updated = await tx.booking.updateMany({
     where: { id: b.id, shopId: b.shopId, status: b.status },
-    data: { status: res.to, ...input.patch },
+    data: {
+      status: res.to,
+      ...input.patch,
+      ...jobTimestampPatch(b, res.to, new Date()),
+    },
   });
   if (updated.count !== 1) {
     throw conflict("Someone else just updated this booking. Refresh to see the latest.");

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
- * BayFlow mark + wordmark.
+ * Spreeza mark + wordmark.
  *
  * The mark ships as two PNGs — amber-on-light, teal-on-dark — and we render BOTH,
  * letting CSS hide one (`dark:` resolves to `.dark *`, set on <html> by next-themes
@@ -44,7 +44,7 @@ export function Logo({
           showWordmark ? "font-display-md text-[1.15rem] text-foreground" : "sr-only"
         }
       >
-        BayFlow
+        Spreeza
       </span>
     </span>
   );

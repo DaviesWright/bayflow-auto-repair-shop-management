@@ -10,9 +10,9 @@
  *   pnpm db:demo         # clean --yes && db:seed  (the one-command reset)
  *
  * Two kinds of junk accumulate:
- *   1. Shops from an older, non-idempotent seed — duplicates of Lahore / Karachi /
- *      Islamabad carrying random cuids instead of the stable `shop_*` ids. These are
- *      publicly visible, and right now there is more than one "Lahore Auto Care",
+ *   1. Shops from an older, non-idempotent seed — duplicates of Accra / Kumasi /
+ *      Tema carrying random cuids instead of the stable `shop_*` ids. These are
+ *      publicly visible, and right now there is more than one "Accra Auto Care",
  *      the very shop the brief's worked example names.
  *   2. Shops and users invented by the E2E suite ("E2E Motors …", "Second Garage …")
  *      and any accounts created by hand while testing the booking wizard.
@@ -29,26 +29,26 @@ import { prisma } from "../src/lib/db";
 
 /** The stable shop ids the seed owns. Keep in step with SHOPS in seed.ts. */
 const SEED_SHOP_IDS = [
-  "shop_lahore",
-  "shop_karachi",
-  "shop_islamabad",
-  "shop_rawalpindi",
-  "shop_faisalabad",
+  "shop_accra",
+  "shop_kumasi",
+  "shop_tema",
+  "shop_takoradi",
+  "shop_capecoast",
 ] as const;
 
 /** Shop slugs and role prefixes, mirroring seed.ts, so staff emails are derived not guessed. */
-const SHOP_SLUGS = ["lahore", "karachi", "isb", "pindi", "fsd"] as const;
+const SHOP_SLUGS = ["accra", "kumasi", "isb", "pindi", "fsd"] as const;
 const ROLE_PREFIXES = ["sa", "tech", "qc", "parts"] as const;
 
 /** Every account the seed creates. Anything else is test residue. */
 const CANONICAL_EMAILS: string[] = [
-  "owner@bayflow.test",
-  "owner2@bayflow.test",
-  "customer@bayflow.test",
-  "sana@bayflow.test",
-  "ali@bayflow.test",
-  "qc2.lahore@bayflow.test", // the second inspector, for the QC first-to-pick lock
-  ...SHOP_SLUGS.flatMap((slug) => ROLE_PREFIXES.map((p) => `${p}.${slug}@bayflow.test`)),
+  "owner@spreeza.test",
+  "owner2@spreeza.test",
+  "customer@spreeza.test",
+  "sana@spreeza.test",
+  "ali@spreeza.test",
+  "qc2.accra@spreeza.test", // the second inspector, for the QC first-to-pick lock
+  ...SHOP_SLUGS.flatMap((slug) => ROLE_PREFIXES.map((p) => `${p}.${slug}@spreeza.test`)),
 ];
 
 const apply = process.argv.includes("--yes");

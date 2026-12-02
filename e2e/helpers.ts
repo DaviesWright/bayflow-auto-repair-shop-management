@@ -5,16 +5,16 @@ import { expect, request, type APIRequestContext, type Browser, type Page } from
 /** Seeded demo accounts (prisma/seed.ts). Test values only. */
 export const DEMO_PASSWORD = "password123";
 export const ACCOUNTS = {
-  owner: "owner@bayflow.test",
-  owner2: "owner2@bayflow.test",
-  sa: "sa.lahore@bayflow.test",
-  tech: "tech.lahore@bayflow.test",
-  parts: "parts.lahore@bayflow.test",
-  qc: "qc.lahore@bayflow.test",
-  qc2: "qc2.lahore@bayflow.test",
-  saKarachi: "sa.karachi@bayflow.test",
-  customer: "customer@bayflow.test",
-  sana: "sana@bayflow.test",
+  owner: "owner@spreeza.test",
+  owner2: "owner2@spreeza.test",
+  sa: "sa.accra@spreeza.test",
+  tech: "tech.accra@spreeza.test",
+  parts: "parts.accra@spreeza.test",
+  qc: "qc.accra@spreeza.test",
+  qc2: "qc2.accra@spreeza.test",
+  saKumasi: "sa.kumasi@spreeza.test",
+  customer: "customer@spreeza.test",
+  sana: "sana@spreeza.test",
 } as const;
 export type Role = keyof typeof ACCOUNTS;
 
@@ -22,7 +22,7 @@ export const AUTH_DIR = path.join(__dirname, ".auth");
 export const statePath = (role: Role) => path.join(AUTH_DIR, `${role}.json`);
 const IDS = path.join(AUTH_DIR, "ids.json");
 
-export type Ids = { lahore: string; karachi: string; techId: string; partsId: string };
+export type Ids = { accra: string; kumasi: string; techId: string; partsId: string };
 export const saveIds = (ids: Ids) => fs.writeFileSync(IDS, JSON.stringify(ids, null, 2));
 export const ids = (): Ids => JSON.parse(fs.readFileSync(IDS, "utf8"));
 
@@ -55,7 +55,7 @@ type Slot = { startsAt: string; label: string; remaining: number };
 /** Next shop-local dates (YYYY-MM-DD) starting tomorrow. */
 export function nextDates(n: number) {
   const out: string[] = [];
-  const now = new Date(Date.now() + 5 * 3600_000); // Asia/Karachi
+  const now = new Date(Date.now()); // Africa/Accra is UTC+0
   for (let i = 1; i <= n; i++) {
     const d = new Date(now);
     d.setUTCDate(d.getUTCDate() + i);

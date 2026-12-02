@@ -10,8 +10,8 @@ test.describe.configure({ mode: "serial" });
 test.setTimeout(8 * 60_000);
 
 const run = Date.now().toString(36).toUpperCase();
-const owner = { name: "Nadia Owner", email: `owner.${run.toLowerCase()}@bayflow.test`, password: `own-${run}-pw` };
-const tech = { name: "Bilal Tech", email: `tech.${run.toLowerCase()}@bayflow.test`, password: `tech-${run}-pw` };
+const owner = { name: "Nadia Owner", email: `owner.${run.toLowerCase()}@spreeza.test`, password: `own-${run}-pw` };
+const tech = { name: "Bilal Tech", email: `tech.${run.toLowerCase()}@spreeza.test`, password: `tech-${run}-pw` };
 const shop1 = `E2E Motors ${run}`;
 const shop2 = `Second Garage ${run}`;
 
@@ -37,12 +37,12 @@ test("owner signs up, builds two shops with a team, and switches between them", 
   const createShop = async (name: string, city: string) => {
     await page.goto("/pos/new");
     await page.getByLabel("Shop name").fill(name);
-    await page.getByLabel("Phone").fill("+92 42 555 0000");
+    await page.getByLabel("Phone").fill("+233 30 555 0000");
     await page.getByLabel("Address").fill("1 Test Road");
     await page.getByLabel("City").fill(city);
     await page.getByRole("button", { name: "Create shop" }).click();
     await page.waitForURL(/\/pos\/[^/]+\?welcome=1/);
-    await expect(page.getByText("Your shop is live on BayFlow.")).toBeVisible();
+    await expect(page.getByText("Your shop is live on Spreeza.")).toBeVisible();
     return new URL(page.url()).pathname.split("/")[2];
   };
 
@@ -120,13 +120,13 @@ test("Fatima switches between her three seeded shops", async ({ browser }) => {
   await page.goto("/pos");
   await page.waitForURL(/\/pos\/[^/]+$/);
   await page.locator("aside").getByRole("button").first().click();
-  for (const name of ["Lahore Auto Care", "Karachi Motor Works", "Islamabad Service Hub"]) {
+  for (const name of ["Accra Auto Care", "Kumasi Motor Works", "Tema Service Hub"]) {
     await expect(page.locator("aside").getByRole("link", { name: new RegExp(name) }).first()).toBeVisible();
   }
   // …but never Hamza's shops.
-  await expect(page.locator("aside").getByRole("link", { name: /Rawalpindi/ })).toHaveCount(0);
-  await page.locator("aside").getByRole("link", { name: /Karachi Motor Works/ }).first().click();
-  await expect(page.getByText("Karachi Motor Works · Karachi")).toBeVisible();
+  await expect(page.locator("aside").getByRole("link", { name: /Takoradi/ })).toHaveCount(0);
+  await page.locator("aside").getByRole("link", { name: /Kumasi Motor Works/ }).first().click();
+  await expect(page.getByText("Kumasi Motor Works · Kumasi")).toBeVisible();
   await close();
-  expect(ACCOUNTS.owner).toBe("owner@bayflow.test");
+  expect(ACCOUNTS.owner).toBe("owner@spreeza.test");
 });

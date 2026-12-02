@@ -6,7 +6,7 @@ import { defineConfig, devices } from "@playwright/test";
  *
  *   pnpm db:seed          # fresh demo data
  *   pnpm test:e2e         # starts `pnpm dev` if it isn't already running
- *   E2E_BASE_URL=https://bayflow.example.com pnpm test:e2e   # against a deployment
+ *   E2E_BASE_URL=https://spreeza.example.com pnpm test:e2e   # against a deployment
  *
  * Tests share one database, so they run serially. Timeouts are generous because each
  * workflow step is a real transaction against a remote Postgres.

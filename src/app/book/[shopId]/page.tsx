@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: PageProps<"/book/[shopId]">) {
   const { shopId } = await params;
   const shop = await prisma.shop.findUnique({ where: { id: shopId }, select: { name: true } });
-  return { title: shop ? `Book ${shop.name} — BayFlow` : "Book a service — BayFlow" };
+  return { title: shop ? `Book ${shop.name} — Spreeza` : "Book a service — Spreeza" };
 }
 
 export default async function BookPage({ params }: PageProps<"/book/[shopId]">) {
@@ -56,7 +56,7 @@ export default async function BookPage({ params }: PageProps<"/book/[shopId]">) 
       <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bay-grid opacity-60" aria-hidden />
       <header className="relative border-b border-line/70 bg-ink/70 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" aria-label="BayFlow home">
+          <Link href="/" aria-label="Spreeza home">
             <Logo />
           </Link>
           <div className="flex items-center gap-4">

@@ -1,5 +1,5 @@
 /**
- * BayFlow seed — demo data so judges can test the full flow instantly.
+ * Spreeza seed — demo data so judges can test the full flow instantly.
  *   pnpm db:seed        (after pnpm db:migrate / db:deploy)
  *
  * Idempotent, and doubles as "reset demo": shops/users/services/inventory are upserted by
@@ -37,12 +37,12 @@ type ShopDef = {
 
 const SHOPS: ShopDef[] = [
   {
-    id: "shop_lahore",
-    slug: "lahore",
-    name: "Lahore Auto Care",
+    id: "shop_accra",
+    slug: "accra",
+    name: "Accra Auto Care",
     address: "12 Mall Road, Gulberg",
-    city: "Lahore",
-    phone: "+92 42 111 222 333",
+    city: "Accra",
+    phone: "+233 30 111 222333",
     description: "Family-run since 1998. Japanese and Korean specialists, same-day diagnostics.",
     rating: 4.8,
     owner: "fatima",
@@ -54,12 +54,12 @@ const SHOPS: ShopDef[] = [
     },
   },
   {
-    id: "shop_karachi",
-    slug: "karachi",
-    name: "Karachi Motor Works",
+    id: "shop_kumasi",
+    slug: "kumasi",
+    name: "Kumasi Motor Works",
     address: "5 Shahrah-e-Faisal, PECHS",
-    city: "Karachi",
-    phone: "+92 21 333 444 555",
+    city: "Kumasi",
+    phone: "+233 30 333 444555",
     description: "Full-service workshop with a dedicated AC and electrical bay.",
     rating: 4.6,
     owner: "fatima",
@@ -71,12 +71,12 @@ const SHOPS: ShopDef[] = [
     },
   },
   {
-    id: "shop_islamabad",
+    id: "shop_tema",
     slug: "isb",
-    name: "Islamabad Service Hub",
+    name: "Tema Service Hub",
     address: "8 Jinnah Avenue, Blue Area",
-    city: "Islamabad",
-    phone: "+92 51 444 555 666",
+    city: "Tema",
+    phone: "+233 30 444 555666",
     description:
       "Dealer-trained technicians, genuine parts, and a proper road-test after every job.",
     rating: 4.7,
@@ -89,12 +89,12 @@ const SHOPS: ShopDef[] = [
     },
   },
   {
-    id: "shop_rawalpindi",
+    id: "shop_takoradi",
     slug: "pindi",
-    name: "Rawalpindi Tyre & Tune",
+    name: "Takoradi Tyre & Tune",
     address: "21 Murree Road, Saddar",
-    city: "Rawalpindi",
-    phone: "+92 51 555 777 888",
+    city: "Takoradi",
+    phone: "+233 30 555 777888",
     description: "Tyres, alignment and tune-ups while you wait.",
     rating: 4.5,
     owner: "hamza",
@@ -106,12 +106,12 @@ const SHOPS: ShopDef[] = [
     },
   },
   {
-    id: "shop_faisalabad",
+    id: "shop_capecoast",
     slug: "fsd",
-    name: "Faisalabad Car Clinic",
+    name: "Cape Coast Car Clinic",
     address: "3 Susan Road, Madina Town",
-    city: "Faisalabad",
-    phone: "+92 41 222 999 000",
+    city: "Cape Coast",
+    phone: "+233 30 222 999000",
     description: "Engine, gearbox and suspension work with transparent itemised estimates.",
     rating: 4.4,
     owner: "hamza",
@@ -126,11 +126,11 @@ const SHOPS: ShopDef[] = [
 
 /** Cover photo per seeded shop (public/images/shops/*.png — optional, see docs/IMAGE-PROMPTS.md). */
 const COVER: Record<string, string> = {
-  lahore: "lahore",
-  karachi: "karachi",
-  isb: "islamabad",
-  pindi: "rawalpindi",
-  fsd: "faisalabad",
+  accra: "accra",
+  kumasi: "kumasi",
+  isb: "tema",
+  pindi: "takoradi",
+  fsd: "capecoast",
 };
 
 const ROLE_PREFIX: Record<StaffRole, string> = {
@@ -146,56 +146,56 @@ const SERVICES = [
     name: "Oil change",
     description: "Engine oil and filter replacement",
     durationMin: 45,
-    basePrice: 5000,
+    basePrice: 500000,
   },
   {
     key: "brakes",
     name: "Brake inspection",
     description: "Pads, discs and fluid check",
     durationMin: 60,
-    basePrice: 3000,
+    basePrice: 300000,
   },
   {
     key: "cel",
     name: "Check engine light",
     description: "OBD diagnostic scan and report",
     durationMin: 60,
-    basePrice: 2500,
+    basePrice: 250000,
   },
   {
     key: "tires",
     name: "Tire rotation",
     description: "Rotate, balance and pressure check",
     durationMin: 45,
-    basePrice: 2000,
+    basePrice: 200000,
   },
   {
     key: "ac",
     name: "AC service",
     description: "Gas top-up, leak test and cabin filter",
     durationMin: 90,
-    basePrice: 6500,
+    basePrice: 650000,
   },
   {
     key: "general",
     name: "General inspection",
     description: "Not sure what's wrong? We'll find it",
     durationMin: 60,
-    basePrice: 1500,
+    basePrice: 150000,
   },
 ];
 
 const INVENTORY = [
-  { sku: "OIL-4L", name: "Engine oil 5W-30 (4L)", qtyOnHand: 20, reorderLevel: 5, unitCost: 5200 },
-  { sku: "FILT-OIL", name: "Oil filter", qtyOnHand: 15, reorderLevel: 4, unitCost: 900 },
-  { sku: "COIL-IGN", name: "Ignition coil", qtyOnHand: 0, reorderLevel: 2, unitCost: 6500 },
-  { sku: "BRK-PAD", name: "Brake pad set (front)", qtyOnHand: 8, reorderLevel: 3, unitCost: 4500 },
-  { sku: "PLUG-IR", name: "Spark plug (iridium)", qtyOnHand: 24, reorderLevel: 8, unitCost: 1200 },
-  { sku: "FILT-AIR", name: "Air filter", qtyOnHand: 3, reorderLevel: 4, unitCost: 1400 },
-  { sku: "FILT-CAB", name: "Cabin filter", qtyOnHand: 6, reorderLevel: 3, unitCost: 1100 },
-  { sku: "BRK-FLD", name: "Brake fluid DOT4 (1L)", qtyOnHand: 10, reorderLevel: 4, unitCost: 1800 },
-  { sku: "WIPER", name: "Wiper blade pair", qtyOnHand: 5, reorderLevel: 2, unitCost: 2200 },
-  { sku: "BATT-55", name: "Battery 55Ah", qtyOnHand: 2, reorderLevel: 2, unitCost: 18500 },
+  { sku: "OIL-4L", name: "Engine oil 5W-30 (4L)", qtyOnHand: 20, reorderLevel: 5, unitCost: 520000 },
+  { sku: "FILT-OIL", name: "Oil filter", qtyOnHand: 15, reorderLevel: 4, unitCost: 90000 },
+  { sku: "COIL-IGN", name: "Ignition coil", qtyOnHand: 0, reorderLevel: 2, unitCost: 650000 },
+  { sku: "BRK-PAD", name: "Brake pad set (front)", qtyOnHand: 8, reorderLevel: 3, unitCost: 450000 },
+  { sku: "PLUG-IR", name: "Spark plug (iridium)", qtyOnHand: 24, reorderLevel: 8, unitCost: 120000 },
+  { sku: "FILT-AIR", name: "Air filter", qtyOnHand: 3, reorderLevel: 4, unitCost: 140000 },
+  { sku: "FILT-CAB", name: "Cabin filter", qtyOnHand: 6, reorderLevel: 3, unitCost: 110000 },
+  { sku: "BRK-FLD", name: "Brake fluid DOT4 (1L)", qtyOnHand: 10, reorderLevel: 4, unitCost: 180000 },
+  { sku: "WIPER", name: "Wiper blade pair", qtyOnHand: 5, reorderLevel: 2, unitCost: 220000 },
+  { sku: "BATT-55", name: "Battery 55Ah", qtyOnHand: 2, reorderLevel: 2, unitCost: 1850000 },
 ];
 
 async function upsertUser(email: string, name: string, hash: string, phone?: string) {
@@ -226,11 +226,11 @@ async function main() {
   const hash = await bcrypt.hash(DEMO_PASSWORD, 10);
 
   // --- Owners & customers -------------------------------------------------
-  const fatima = await upsertUser("owner@bayflow.test", "Fatima Raza", hash, "+92 300 0000000");
-  const hamza = await upsertUser("owner2@bayflow.test", "Hamza Sheikh", hash, "+92 300 1111111");
-  const ahmed = await upsertUser("customer@bayflow.test", "Ahmed Khan", hash, "+92 301 1234567");
-  const sana = await upsertUser("sana@bayflow.test", "Sana Iqbal", hash, "+92 302 7654321");
-  const ali = await upsertUser("ali@bayflow.test", "Ali Raza", hash, "+92 303 5550000");
+  const fatima = await upsertUser("owner@spreeza.test", "Fatima Raza", hash, "+233 24 000 0000");
+  const hamza = await upsertUser("owner2@spreeza.test", "Hamza Sheikh", hash, "+233 24 111 1111");
+  const ahmed = await upsertUser("customer@spreeza.test", "Ahmed Khan", hash, "+233 24 123 4567");
+  const sana = await upsertUser("sana@spreeza.test", "Sana Iqbal", hash, "+233 24 765 4321");
+  const ali = await upsertUser("ali@spreeza.test", "Ali Raza", hash, "+233 24 555 0000");
   const owners = { fatima: fatima.id, hamza: hamza.id };
 
   // --- Resolve the seeded shops (adopt an existing shop with the same owner + name) --
@@ -253,13 +253,13 @@ async function main() {
   await prisma.slot.updateMany({ where: { shopId: { in: ids } }, data: { bookedCount: 0 } });
   // Seeded people start with an empty bell.
   const seededEmails = [
-    "owner@bayflow.test",
-    "owner2@bayflow.test",
-    "customer@bayflow.test",
-    "sana@bayflow.test",
-    "ali@bayflow.test",
-    "qc2.lahore@bayflow.test",
-    ...SHOPS.flatMap((s) => Object.values(ROLE_PREFIX).map((p) => `${p}.${s.slug}@bayflow.test`)),
+    "owner@spreeza.test",
+    "owner2@spreeza.test",
+    "customer@spreeza.test",
+    "sana@spreeza.test",
+    "ali@spreeza.test",
+    "qc2.accra@spreeza.test",
+    ...SHOPS.flatMap((s) => Object.values(ROLE_PREFIX).map((p) => `${p}.${s.slug}@spreeza.test`)),
   ];
   await prisma.notification.deleteMany({ where: { user: { email: { in: seededEmails } } } });
 
@@ -290,7 +290,7 @@ async function main() {
     staffIds[def.id] = {} as Record<StaffRole, string>;
     for (const role of Object.keys(def.staff) as StaffRole[]) {
       const u = await upsertUser(
-        `${ROLE_PREFIX[role]}.${def.slug}@bayflow.test`,
+        `${ROLE_PREFIX[role]}.${def.slug}@spreeza.test`,
         def.staff[role],
         hash,
       );
@@ -326,17 +326,17 @@ async function main() {
     console.log(`  ✓ ${def.name} (${def.city})`);
   }
 
-  // Lahore runs two QC inspectors — the shared queue's "first to pick locks it" matters.
-  const qc2 = await upsertUser("qc2.lahore@bayflow.test", "Maryam Saeed", hash);
+  // Accra runs two QC inspectors — the shared queue's "first to pick locks it" matters.
+  const qc2 = await upsertUser("qc2.accra@spreeza.test", "Maryam Saeed", hash);
   await prisma.membership.upsert({
-    where: { userId_shopId_role: { userId: qc2.id, shopId: shopIdOf["shop_lahore"], role: "QC" } },
+    where: { userId_shopId_role: { userId: qc2.id, shopId: shopIdOf["shop_accra"], role: "QC" } },
     update: { active: true },
-    create: { userId: qc2.id, shopId: shopIdOf["shop_lahore"], role: "QC" },
+    create: { userId: qc2.id, shopId: shopIdOf["shop_accra"], role: "QC" },
   });
 
-  // --- Demo bookings at Lahore Auto Care, walked through the real workflow --
-  const L = shopIdOf["shop_lahore"];
-  const team = staffIds["shop_lahore"];
+  // --- Demo bookings at Accra Auto Care, walked through the real workflow --
+  const L = shopIdOf["shop_accra"];
+  const team = staffIds["shop_accra"];
   const [sa, tech, qc, partsP] = await Promise.all([
     loadActor(team.SERVICE_ADVISOR, L),
     loadActor(team.TECHNICIAN, L),
@@ -368,7 +368,7 @@ async function main() {
   ) =>
     createBooking({
       shopId: L,
-      serviceIds: services.map((k) => serviceIdOf["shop_lahore"][k]),
+      serviceIds: services.map((k) => serviceIdOf["shop_accra"][k]),
       problems,
       startsAt,
       customer: { kind: "session", userId: customerId },
@@ -397,10 +397,10 @@ async function main() {
   await wf.submitEstimate(tech, {
     ...civicRef,
     items: [
-      { kind: "PART", inventoryItemId: inv["COIL-IGN"], qty: 1, unitCost: 6500 },
-      { kind: "PART", inventoryItemId: inv["FILT-OIL"], qty: 1, unitCost: 900 },
-      { kind: "PART", inventoryItemId: inv["OIL-4L"], qty: 1, unitCost: 5200 },
-      { kind: "LABOR", name: "Diagnosis + coil replacement + oil service", qty: 1, unitCost: 4000 },
+      { kind: "PART", inventoryItemId: inv["COIL-IGN"], qty: 1, unitCost: 650000 },
+      { kind: "PART", inventoryItemId: inv["FILT-OIL"], qty: 1, unitCost: 90000 },
+      { kind: "PART", inventoryItemId: inv["OIL-4L"], qty: 1, unitCost: 520000 },
+      { kind: "LABOR", name: "Diagnosis + coil replacement + oil service", qty: 1, unitCost: 400000 },
     ],
     note: "Faulty ignition coil on cylinder 2. Oil is due as well.",
   });
@@ -408,10 +408,10 @@ async function main() {
   await wf.sendEstimate(sa, {
     ...civicRef,
     items: [
-      { kind: "PART", inventoryItemId: inv["COIL-IGN"], qty: 1, unitCost: 6500 },
-      { kind: "PART", inventoryItemId: inv["FILT-OIL"], qty: 1, unitCost: 900 },
-      { kind: "PART", inventoryItemId: inv["OIL-4L"], qty: 1, unitCost: 5200 },
-      { kind: "LABOR", name: "Diagnosis + coil replacement + oil service", qty: 1, unitCost: 3500 },
+      { kind: "PART", inventoryItemId: inv["COIL-IGN"], qty: 1, unitCost: 650000 },
+      { kind: "PART", inventoryItemId: inv["FILT-OIL"], qty: 1, unitCost: 90000 },
+      { kind: "PART", inventoryItemId: inv["OIL-4L"], qty: 1, unitCost: 520000 },
+      { kind: "LABOR", name: "Diagnosis + coil replacement + oil service", qty: 1, unitCost: 350000 },
     ],
   });
 
@@ -460,9 +460,9 @@ async function main() {
   await wf.submitEstimate(tech, {
     ...brakesRef,
     items: [
-      { kind: "PART", inventoryItemId: inv["BRK-PAD"], qty: 1, unitCost: 4500 },
-      { kind: "PART", inventoryItemId: inv["BRK-FLD"], qty: 1, unitCost: 1800 },
-      { kind: "LABOR", name: "Replace front pads, bleed brakes", qty: 1, unitCost: 2500 },
+      { kind: "PART", inventoryItemId: inv["BRK-PAD"], qty: 1, unitCost: 450000 },
+      { kind: "PART", inventoryItemId: inv["BRK-FLD"], qty: 1, unitCost: 180000 },
+      { kind: "LABOR", name: "Replace front pads, bleed brakes", qty: 1, unitCost: 250000 },
     ],
   });
   await wf.sendEstimate(sa, brakesRef);
@@ -486,8 +486,8 @@ async function main() {
   await wf.submitEstimate(tech, {
     ...acRef,
     items: [
-      { kind: "PART", inventoryItemId: inv["FILT-CAB"], qty: 1, unitCost: 1100 },
-      { kind: "LABOR", name: "AC regas + leak test", qty: 1, unitCost: 5500 },
+      { kind: "PART", inventoryItemId: inv["FILT-CAB"], qty: 1, unitCost: 110000 },
+      { kind: "LABOR", name: "AC regas + leak test", qty: 1, unitCost: 550000 },
     ],
   });
   await wf.sendEstimate(sa, acRef);
@@ -499,10 +499,10 @@ async function main() {
   await wf.claimQc(qc, acRef);
   await wf.passQc(qc, { ...acRef, note: "Vent temp 6°C, no leaks." });
 
-  // A Karachi booking — Lahore staff must NOT be able to see it (tenant isolation demo).
+  // A Kumasi booking — Accra staff must NOT be able to see it (tenant isolation demo).
   await createBooking({
-    shopId: shopIdOf["shop_karachi"],
-    serviceIds: [serviceIdOf["shop_karachi"].oil],
+    shopId: shopIdOf["shop_kumasi"],
+    serviceIds: [serviceIdOf["shop_kumasi"].oil],
     problems: "Routine service.",
     startsAt: at(d1, "10:00"),
     customer: { kind: "session", userId: ahmed.id },
@@ -516,10 +516,10 @@ async function main() {
     },
   });
 
-  console.log(`\n✅ Seed complete — ${SHOPS.length} shops, 5 Lahore demo bookings + 1 in Karachi.`);
+  console.log(`\n✅ Seed complete — ${SHOPS.length} shops, 5 Accra demo bookings + 1 in Kumasi.`);
   console.log(`   Password for every demo account: ${DEMO_PASSWORD}`);
-  console.log("   Owner: owner@bayflow.test  ·  Customer: customer@bayflow.test");
-  console.log("   Lahore staff: sa. / tech. / qc. / parts.lahore@bayflow.test");
+  console.log("   Owner: owner@spreeza.test  ·  Customer: customer@spreeza.test");
+  console.log("   Accra staff: sa. / tech. / qc. / parts.accra@spreeza.test");
 }
 
 main()

@@ -11,7 +11,7 @@ const REEL = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
  * rolling over, which is the one counter every driver already knows.
  *
  * Shared by the landing page's instrument strip and the POS overview, so the
- * "instrument" feel of a live number is identical everywhere BayFlow shows one.
+ * "instrument" feel of a live number is identical everywhere Spreeza shows one.
  */
 function Reel({ digit, order, active }: { digit: number; order: number; active: boolean }) {
   const reduce = useReducedMotion();
@@ -85,7 +85,12 @@ export function CountUp({
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (v) => setLabel(format(v)),
     });
-    return () => controls.stop();
+    // Reset on cleanup: Strict Mode runs effects twice in dev, and a stopped first run
+    // must not leave the label stuck at 0.
+    return () => {
+      controls.stop();
+      started.current = false;
+    };
   }, [active, durationMs, format, reduce, value]);
 
   return <span className="tabular">{label}</span>;

@@ -41,10 +41,10 @@ export const shopSchema = z.object({
 export type ShopInput = z.input<typeof shopSchema>;
 
 const STARTER_SERVICES = [
-  { name: "Oil change", description: "Engine oil and filter", durationMin: 45, basePrice: 5000 },
-  { name: "Brake inspection", description: "Pads, discs and fluid", durationMin: 60, basePrice: 3000 },
-  { name: "Check engine light", description: "OBD diagnostic scan", durationMin: 60, basePrice: 2500 },
-  { name: "Tire rotation", description: "Rotate and balance", durationMin: 45, basePrice: 2000 },
+  { name: "Oil change", description: "Engine oil and filter", durationMin: 45, basePrice: 500000 },
+  { name: "Brake inspection", description: "Pads, discs and fluid", durationMin: 60, basePrice: 300000 },
+  { name: "Check engine light", description: "OBD diagnostic scan", durationMin: 60, basePrice: 250000 },
+  { name: "Tire rotation", description: "Rotate and balance", durationMin: 45, basePrice: 200000 },
 ];
 
 /** Any signed-in user can create a shop and become its owner. */
@@ -147,7 +147,7 @@ export const serviceSchema = z.object({
   name: z.string().trim().min(2, "Enter a name").max(80),
   description: z.string().trim().max(240).optional(),
   durationMin: z.coerce.number().int().min(10).max(600),
-  basePrice: z.coerce.number().int().min(0).max(10_000_000).optional(),
+  basePrice: z.coerce.number().int().min(0).max(1_000_000_000).optional(),
 });
 
 export async function upsertService(
@@ -183,7 +183,7 @@ export const inventoryItemSchema = z.object({
   name: z.string().trim().min(2, "Enter the part name").max(80),
   qtyOnHand: z.coerce.number().int().min(0).max(100_000),
   reorderLevel: z.coerce.number().int().min(0).max(100_000),
-  unitCost: z.coerce.number().int().min(0).max(10_000_000),
+  unitCost: z.coerce.number().int().min(0).max(1_000_000_000),
 });
 
 /** Add a part to the shop catalogue (owner or parts staff). Opening stock is logged as ADJUST. */

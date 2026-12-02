@@ -75,7 +75,7 @@ export function NavShell({ authSlot }: { authSlot: ReactNode }) {
             lifted ? "h-14" : "h-16"
           }`}
         >
-          <Link href="/" aria-label="BayFlow home" className="shrink-0">
+          <Link href="/" aria-label="Spreeza home" className="shrink-0">
             <Logo />
           </Link>
 

@@ -14,7 +14,7 @@ const useMounted = () =>
   );
 
 /**
- * One-click light/dark switch. Until the user clicks, BayFlow follows the OS theme;
+ * One-click light/dark switch. Until the user clicks, Spreeza follows the OS theme;
  * a click flips whatever is currently showing and that choice is remembered.
  */
 export function ThemeToggle({ className }: { className?: string }) {

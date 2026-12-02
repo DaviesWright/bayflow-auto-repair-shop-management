@@ -1,25 +1,25 @@
 <!-- SEO Meta Tags
-Description: BayFlow is a multi-tenant auto repair shop management platform — a customer booking portal, a role-based shop POS and a backend booking state machine, built for LoopVerse 3.0.
+Description: Spreeza is a multi-tenant auto repair shop management platform — a customer booking portal, a role-based shop POS and a backend booking state machine, built for LoopVerse 3.0.
 Keywords: auto repair shop management, multi-tenant SaaS, Next.js 16, booking state machine, role-based access control, Prisma, PostgreSQL, Auth.js, hackathon project, WebRTC calling, AI front desk
 author: Muhammad Zohaib Khan, Muhammad Obaid ur Rehman
-canonical: https://github.com/ZohaibCodez/bayflow-auto-repair-shop-management
+canonical: https://github.com/DaviesWright/spreez
 -->
 
 <!-- Open Graph / Facebook
 og:type: website
-og:url: https://github.com/ZohaibCodez/bayflow-auto-repair-shop-management
-og:title: BayFlow — see your car move through the shop
+og:url: https://github.com/DaviesWright/spreez
+og:title: Spreeza — see your car move through the shop
 og:description: A multi-tenant auto repair shop platform: a public booking portal, a role-based POS with an explicit 21-action state machine, tenant-isolated multi-shop ownership, and a bonus in-app calling + AI Front Desk track.
 og:image: docs/screenshots/landing-hero.png
-og:image:alt: BayFlow landing page — a car moving through a lit service bay, with a live job card tracking its stage
-og:site_name: BayFlow
+og:image:alt: Spreeza landing page — a car moving through a lit service bay, with a live job card tracking its stage
+og:site_name: Spreeza
 og:locale: en_US
 -->
 
 <!-- Twitter Card
 twitter:card: summary_large_image
-twitter:url: https://github.com/ZohaibCodez/bayflow-auto-repair-shop-management
-twitter:title: BayFlow — see your car move through the shop
+twitter:url: https://github.com/DaviesWright/spreez
+twitter:title: Spreeza — see your car move through the shop
 twitter:description: Multi-tenant auto repair shop platform — booking portal, role-based POS, explicit state machine, WebRTC calling + AI Front Desk. Built for LoopVerse 3.0.
 twitter:image: docs/screenshots/landing-hero.png
 -->
@@ -34,10 +34,10 @@ languages: TypeScript, Prisma Schema, CSS
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="public/brand/logo-dark.png" />
   <source media="(prefers-color-scheme: light)" srcset="public/brand/logo-light.png" />
-  <img src="public/brand/logo-light.png" alt="BayFlow" width="88" />
+  <img src="public/brand/logo-light.png" alt="Spreeza" width="88" />
 </picture>
 
-# BayFlow
+# Spreeza
 
 ### See your car move through the shop.
 
@@ -57,7 +57,7 @@ Built for **LoopVerse 3.0 — Web Dev (Virtual)**
 <p>
   <img alt="Vitest" src="https://img.shields.io/badge/tested_with-Vitest-6E9F18?logo=vitest&logoColor=white" />
   <img alt="Playwright" src="https://img.shields.io/badge/e2e-Playwright-2EAD33?logo=playwright&logoColor=white" />
-  <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/ZohaibCodez/bayflow-auto-repair-shop-management" />
+  <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/DaviesWright/spreez" />
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg" /></a>
   <img alt="Hackathon" src="https://img.shields.io/badge/LoopVerse-3.0-ff6a00" />
 </p>
@@ -69,7 +69,7 @@ Built for **LoopVerse 3.0 — Web Dev (Virtual)**
 ---
 
 <div align="center">
-<img src="docs/screenshots/landing-hero.png" alt="BayFlow landing page — a car moving through a lit service bay, with a live job card tracking its stage" width="100%" />
+<img src="docs/screenshots/landing-hero.png" alt="Spreeza landing page — a car moving through a lit service bay, with a live job card tracking its stage" width="100%" />
 </div>
 
 ---
@@ -95,7 +95,7 @@ Built for **LoopVerse 3.0 — Web Dev (Virtual)**
 
 ## 🎯 What it does
 
-Most independent garages still run on paper job cards, WhatsApp chats and phone calls — every hand-off between customer, front desk, technician, parts counter and quality check is a place information gets lost. BayFlow replaces that with one platform, three surfaces, one backend:
+Most independent garages still run on paper job cards, WhatsApp chats and phone calls — every hand-off between customer, front desk, technician, parts counter and quality check is a place information gets lost. Spreeza replaces that with one platform, three surfaces, one backend:
 
 - **Customers** find a shop (search + city filter), book in a 4-step wizard that only offers genuinely free slots, then follow the car through every stage, approve or decline an itemised estimate, and confirm pick-up.
 - **Shop staff** — Service Advisor, Technician, Parts Person, QC Inspector — each get a dashboard that shows only their own work, and can only perform their own steps.
@@ -236,8 +236,8 @@ Full rationale for every choice: **[STACK.md](STACK.md)**.
 1️⃣ **Clone and install**
 
 ```bash
-git clone https://github.com/ZohaibCodez/bayflow-auto-repair-shop-management.git
-cd bayflow-auto-repair-shop-management
+git clone https://github.com/DaviesWright/spreez.git
+cd spreeza-auto-repair-shop-management
 pnpm install          # also runs `prisma generate`
 ```
 
@@ -313,19 +313,19 @@ All demo accounts use the password **`password123`**. The login page has one-cli
 
 | Role | Email | Notes |
 |---|---|---|
-| Owner | `owner@bayflow.test` | Fatima — owns Lahore, Karachi and Islamabad shops (try the shop switcher) |
-| Owner #2 | `owner2@bayflow.test` | Hamza — owns Rawalpindi and Faisalabad (can't see Fatima's shops) |
-| Service Advisor | `sa.lahore@bayflow.test` | Bilal |
-| Technician | `tech.lahore@bayflow.test` | Imran |
-| Parts Person | `parts.lahore@bayflow.test` | Usman |
-| QC Inspector | `qc.lahore@bayflow.test` | Sara (a second inspector: `qc2.lahore@bayflow.test`) |
-| Customer | `customer@bayflow.test` | Ahmed — has an estimate waiting for approval |
-| Customer | `sana@bayflow.test`, `ali@bayflow.test` | more demo customers |
+| Owner | `owner@spreeza.test` | Fatima — owns Accra, Kumasi and Tema shops (try the shop switcher) |
+| Owner #2 | `owner2@spreeza.test` | Hamza — owns Takoradi and Cape Coast (can't see Fatima's shops) |
+| Service Advisor | `sa.accra@spreeza.test` | Bilal |
+| Technician | `tech.accra@spreeza.test` | Imran |
+| Parts Person | `parts.accra@spreeza.test` | Usman |
+| QC Inspector | `qc.accra@spreeza.test` | Sara (a second inspector: `qc2.accra@spreeza.test`) |
+| Customer | `customer@spreeza.test` | Ahmed — has an estimate waiting for approval |
+| Customer | `sana@spreeza.test`, `ali@spreeza.test` | more demo customers |
 
-Every shop has a full team: `sa.<shop>`, `tech.<shop>`, `qc.<shop>`, `parts.<shop>` `@bayflow.test`, where `<shop>` is `lahore`, `karachi`, `isb`, `pindi` or `fsd`.
+Every shop has a full team: `sa.<shop>`, `tech.<shop>`, `qc.<shop>`, `parts.<shop>` `@spreeza.test`, where `<shop>` is `accra`, `kumasi`, `isb`, `pindi` or `fsd`.
 
 <details>
-<summary><b>What's waiting in the demo data (Lahore Auto Care)</b></summary>
+<summary><b>What's waiting in the demo data (Accra Auto Care)</b></summary>
 <br />
 
 | Booking | Status | Try it as |
@@ -343,21 +343,21 @@ Every shop has a full team: `sa.<shop>`, `tech.<shop>`, `qc.<shop>`, `parts.<sho
 ## 🧭 A 3-minute judge walkthrough
 
 1. **Customer** — open the landing page, pick a shop, book through the wizard (a new email creates the account; a known email + password reuses it).
-2. **Advisor** (`sa.lahore`) — the booking is in *New bookings*: confirm and assign Imran in one step.
-3. **Technician** (`tech.lahore`) — *To inspect*: start the inspection and add parts (from inventory, out-of-stock is flagged) and labour → submit.
+2. **Advisor** (`sa.accra`) — the booking is in *New bookings*: confirm and assign Imran in one step.
+3. **Technician** (`tech.accra`) — *To inspect*: start the inspection and add parts (from inventory, out-of-stock is flagged) and labour → submit.
 4. **Advisor** — review and adjust a line (counts a revision) → send to customer.
 5. **Customer** — the banner says *Estimate awaiting your approval* → decline it once; the advisor revises and resends; approve.
-6. **Advisor** — hand to parts. **Parts** (`parts.lahore`) — reserve what's on the shelf, order what's missing, confirm a partial then full delivery, allocate.
-7. **Technician** — send to QC. **QC** (`qc.lahore`) — pick the job (locks it), fail it with an issue → it returns to the technician → resubmit → pass.
+6. **Advisor** — hand to parts. **Parts** (`parts.accra`) — reserve what's on the shelf, order what's missing, confirm a partial then full delivery, allocate.
+7. **Technician** — send to QC. **QC** (`qc.accra`) — pick the job (locks it), fail it with an issue → it returns to the technician → resubmit → pass.
 8. **Advisor** — notify the customer; **Customer** confirms pick-up → **COMPLETED**. The audit log on the job page shows every step.
-9. **Isolation** — sign in as `sa.karachi@bayflow.test` and request a Lahore booking: `GET /api/shops/<lahoreShopId>/bookings` → **403**.
+9. **Isolation** — sign in as `sa.kumasi@spreeza.test` and request a Accra booking: `GET /api/shops/<accraShopId>/bookings` → **403**.
 
 ### 📞 Bonus: calling and the AI Front Desk (two browsers)
 
 Use two browser windows (or one normal + one private), allow the microphone when asked.
 
-1. **Window A — Customer** (`customer@bayflow.test`): open the Honda Civic booking → **Call the shop in-app**.
-2. **Window B — Advisor** (`sa.lahore@bayflow.test`, any POS page): an incoming-call popup rings → **Accept** and talk. Hang up — the call is logged on the booking with its duration. The advisor can also call the customer from the job page (**Call customer in-app**).
+1. **Window A — Customer** (`customer@spreeza.test`): open the Honda Civic booking → **Call the shop in-app**.
+2. **Window B — Advisor** (`sa.accra@spreeza.test`, any POS page): an incoming-call popup rings → **Accept** and talk. Hang up — the call is logged on the booking with its duration. The advisor can also call the customer from the job page (**Call customer in-app**).
 3. **The AI path** — call again from window A, and this time let it ring for 20 seconds (or press **Decline** in B). The **AI Front Desk** picks up: speak, or type in the box. Ask *"what's the status of my car?"*, *"how much is the estimate?"* or *"can I move my appointment to Monday?"* — it answers from Ahmed's own booking only (the estimate is PKR 16,100, awaiting approval) and records reschedule / call-back requests. Press **End call**.
 4. **Window B** — the bell shows *AI Front Desk: …*; **Calls & AI** in the sidebar lists the follow-up: a task title, the AI's summary, intent, sentiment and the full transcript → **Mark done**. The same page has the shop's call log; the job page shows that booking's calls.
 
@@ -398,7 +398,7 @@ src/
   lib/
     booking/state-machine.ts     ★ single source of truth for the lifecycle
     rbac.ts                      ★ tenant isolation + access rules
-    slots.ts, time.ts            slot generation in shop time (Asia/Karachi)
+    slots.ts, time.ts            slot generation in shop time (Africa/Accra)
     errors.ts, api.ts            typed errors → consistent HTTP statuses
   server/
     services/                    domain logic (no Next.js imports — reused by the seed)
@@ -422,7 +422,7 @@ e2e/     Playwright: lifecycle, security, owner, public, frontdesk specs
 - **One explicit state machine.** `lib/booking/state-machine.ts` maps 21 actions → allowed source statuses → target status → who may do it (advisor/owner, the *assigned* technician, the *assigned* parts person, any QC / the QC who claimed the job, the booking's customer). `server/services/transition.ts` is the only writer of `Booking.status`: it checks the transition and role, does a **compare-and-set update** (`WHERE status = <current>`), and writes the audit event — all inside the step's transaction.
 - **Tenant isolation is server-side.** A `shopId` may come from the URL (the owner's switcher needs it) but is never trusted: every page, action and API route calls `requireShopAccess` / `requireBookingAccess`, and shop-owned rows are always fetched with `where: { id, shopId }`. Another shop's booking is simply *not found*. Technicians only see bookings assigned to them.
 - **Race-safe by construction.** Slot capacity: an atomic `INSERT … ON CONFLICT` + conditional `UPDATE … WHERE bookedCount < capacity`. QC claim: compare-and-set on status, so the second inspector gets 409. Stock: conditional decrement `WHERE qtyOnHand >= n` plus an append-only `StockMovement` ledger.
-- **Slots come from working hours**, generated in shop time (Asia/Karachi), so a shop always has bookable times however long ago the seed ran; a `Slot` row is created lazily to hold the capacity counter.
+- **Slots come from working hours**, generated in shop time (Africa/Accra), so a shop always has bookable times however long ago the seed ran; a `Slot` row is created lazily to hold the capacity counter.
 - **Parts semantics.** Checking stock *reserves* what's on the shelf for the job; missing parts go on a purchase order; deliveries (full or partial) raise stock and are reserved for the job automatically; allocation hands them to the technician; cancelling before repair *releases* reservations back to stock.
 - **Estimates are versioned.** Every advisor edit bumps the revision; after a rejection the next version is a new row, so the rejected estimate (and the customer's reason) is kept. Approval/rejection is time-stamped.
 - **Money is whole PKR integers** — no floating-point totals.
@@ -485,7 +485,7 @@ Playwright   lifecycle · security · owner · public · frontdesk — all green
 
 ## 🌐 Deployment (Vercel + Neon)
 
-1. Create a Neon project (pick a region near your users — e.g. Singapore for Pakistan) and copy the **pooled** and **direct** connection strings.
+1. Create a Neon project (pick a region near your users — e.g. Singapore for Ghana) and copy the **pooled** and **direct** connection strings.
 2. Import the GitHub repo into Vercel. Set `DATABASE_URL`, `DIRECT_URL`, `AUTH_SECRET`, `AUTH_SESSION_DAYS`, `NEXT_PUBLIC_APP_URL` (and `GROQ_API_KEY` for the AI Front Desk). Set the **Function Region** to the same region as the database (every workflow step is a transaction — keep the round trips short).
 3. Build command: `prisma migrate deploy && next build` (or run `pnpm db:deploy` once from your machine).
 4. Seed once from your machine against the production database: `pnpm db:seed`.
@@ -526,7 +526,7 @@ MIT — see **[LICENSE](LICENSE)**.
 
 <div align="center">
 
-**BayFlow** · built for **LoopVerse 3.0 — Web Dev (Virtual)**
+**Spreeza** · built for **LoopVerse 3.0 — Web Dev (Virtual)**
 
 <sub>Core flow, tenant isolation and the bonus track are tested end-to-end. See [TRACKER.md](TRACKER.md) for what's left before submission.</sub>
 

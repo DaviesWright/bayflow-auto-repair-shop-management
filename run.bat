@@ -3,7 +3,7 @@ setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
 echo ============================================
-echo   BayFlow - local runner
+echo   Spreeza - local runner
 echo ============================================
 echo.
 

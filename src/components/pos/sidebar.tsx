@@ -122,7 +122,7 @@ export function Sidebar({ groups, shops, currentShopId, user }: Props) {
   return (
     <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-line bg-ink lg:flex">
       <div className="px-5 pt-5 pb-4">
-        <Link href="/" aria-label="BayFlow home">
+        <Link href="/" aria-label="Spreeza home">
           <Logo />
         </Link>
       </div>

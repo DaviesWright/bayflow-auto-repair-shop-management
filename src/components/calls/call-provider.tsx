@@ -405,7 +405,7 @@ export function CallProvider({ children }: { children: React.ReactNode }) {
                   <p className="truncate font-medium text-foreground">{phase.label}</p>
                   <p className="text-xs text-muted-foreground">
                     {phase.direction === "SA_TO_CUSTOMER"
-                      ? "Ringing the customer in the BayFlow app."
+                      ? "Ringing the customer in the Spreeza app."
                       : "If nobody picks up, our AI assistant will help you."}
                   </p>
                 </div>

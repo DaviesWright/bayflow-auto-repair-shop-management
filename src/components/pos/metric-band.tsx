@@ -2,15 +2,15 @@
 
 import { trackPointer } from "@/lib/pointer";
 import { cn } from "@/lib/utils";
-import { formatPKR } from "@/lib/money";
+import { formatGHS } from "@/lib/money";
 import { CountUp } from "@/components/number-reel";
 
 /** How to play `raw` back as text. A function prop can't cross the server→client
  *  boundary, so the formatter lives here and the server only sends a tag. */
-export type MetricUnit = "pkr" | "percent" | "hours" | "days";
+export type MetricUnit = "ghs" | "percent" | "hours" | "days";
 
 const FORMAT: Record<MetricUnit, (n: number) => string> = {
-  pkr: formatPKR,
+  ghs: formatGHS,
   percent: (n) => `${Math.round(n)}%`,
   hours: (n) => `${n.toFixed(1)} h`,
   days: (n) => `${n.toFixed(1)} d`,
@@ -61,11 +61,7 @@ export function MetricBand({ metrics }: { metrics: Metric[] }) {
           <span className="pointer-events-none absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-amber transition-transform duration-500 group-hover:scale-x-100" />
           <dt className="truncate text-xs text-muted-foreground">{m.label}</dt>
           <dd className={cn("readout mt-1 truncate text-xl", TONE[m.tone ?? "default"])}>
-            {m.raw != null && m.unit ? (
-              <CountUp value={m.raw} format={FORMAT[m.unit]} />
-            ) : (
-              m.value
-            )}
+            {m.raw != null && m.unit ? <CountUp value={m.raw} format={FORMAT[m.unit]} /> : m.value}
           </dd>
           {m.hint && (
             <p className="mt-0.5 truncate text-[0.7rem] text-muted-foreground/80">{m.hint}</p>

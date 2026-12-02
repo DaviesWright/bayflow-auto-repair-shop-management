@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ChevronRight, ShieldAlert } from "lucide-react";
 import { formatDateTime } from "@/lib/time";
-import { formatPKR } from "@/lib/money";
+import { formatGHS } from "@/lib/money";
 import type { BookingRow as Row } from "@/server/queries/bookings";
 import { StatusBadge } from "./status-badge";
 import { ProgressRail } from "./progress-rail";
@@ -39,7 +39,7 @@ export function BookingRow({ b, href }: { b: Row; href: string }) {
         <StatusBadge status={b.status} />
         <ProgressRail status={b.status} compact className="mt-2 hidden w-36 md:flex" />
       </div>
-      <p className="hidden text-right text-sm text-steel tabular md:block">{total != null ? formatPKR(total) : "—"}</p>
+      <p className="hidden text-right text-sm text-steel tabular md:block">{total != null ? formatGHS(total) : "—"}</p>
       <ChevronRight className="hidden size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 md:block" />
     </Link>
   );

@@ -2,7 +2,7 @@ import { Clock } from "lucide-react";
 import { guard } from "@/lib/page-guard";
 import { requireShopAccess } from "@/lib/rbac";
 import { cn } from "@/lib/utils";
-import { formatPKR } from "@/lib/money";
+import { formatGHS } from "@/lib/money";
 import { getServices } from "@/server/queries/shop";
 import { PageHeader } from "@/components/pos/page-header";
 import { ServiceEditor, ServiceRowControls } from "@/components/pos/owner-forms";
@@ -38,7 +38,7 @@ export default async function ServicesPage({ params }: PageProps<"/pos/[shopId]/
                 <span className="flex items-center gap-1">
                   <Clock className="size-3" /> {s.durationMin} min
                 </span>
-                {s.basePrice != null && <span>from {formatPKR(s.basePrice)}</span>}
+                {s.basePrice != null && <span>from {formatGHS(s.basePrice)}</span>}
               </p>
             </div>
             <ServiceRowControls shopId={shopId} service={s} active={s.active} />
