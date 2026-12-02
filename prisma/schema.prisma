@@ -89,6 +89,8 @@ model User {
   passwordHash String
   name         String
   phone        String?
+  companyName  String?
+  address      String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
@@ -195,17 +197,71 @@ model Vehicle {
   id         String  @id @default(cuid())
   customerId String
   plate      String
-  make       String
-  model      String
+  make       String // display name; kept in sync with brand when brandId is set
+  model      String // display name; kept in sync with vehicleModel when vehicleModelId is set
   year       Int
   color      String?
   mileage    Int?
 
-  customer User      @relation(fields: [customerId], references: [id], onDelete: Cascade)
-  bookings Booking[]
+  vin            String?
+  engineCc       Int?
+  horsepower     Int?
+  brandId        String?
+  vehicleModelId String?
+  fuelTypeId     Int?
+  gearboxTypeId  Int?
+  driveTypeId    Int?
+
+  customer     User           @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  brand        VehicleBrand?  @relation(fields: [brandId], references: [id])
+  vehicleModel VehicleModel?  @relation(fields: [vehicleModelId], references: [id])
+  fuelType     FuelType?      @relation(fields: [fuelTypeId], references: [id])
+  gearboxType  GearboxType?   @relation(fields: [gearboxTypeId], references: [id])
+  driveType    DriveType?     @relation(fields: [driveTypeId], references: [id])
+  bookings     Booking[]
 
   @@index([customerId])
   @@index([plate])
+  @@index([brandId])
+}
+
+// ---------------------------------------------------------------------------
+// Vehicle catalogs (global reference data, seeded from GarageBuddy's catalogs)
+// ---------------------------------------------------------------------------
+
+model VehicleBrand {
+  id       String         @id // GarageBuddy GUID, kept so the seed is re-runnable
+  name     String         @unique
+  models   VehicleModel[]
+  vehicles Vehicle[]
+}
+
+model VehicleModel {
+  id       String       @id @default(cuid()) // GarageBuddy models have no ids; dedupe key is (brandId, name)
+  brandId  String
+  name     String
+  brand    VehicleBrand @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  vehicles Vehicle[]
+
+  @@unique([brandId, name])
+}
+
+model FuelType {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+  vehicles Vehicle[]
+}
+
+model GearboxType {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+  vehicles Vehicle[]
+}
+
+model DriveType {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+  vehicles Vehicle[]
 }
 
 // ---------------------------------------------------------------------------
@@ -226,6 +282,9 @@ model Booking {
   assignedTechId String?
   partsPersonId  String?
   qcInspectorId  String? // locked when a QC inspector picks the job
+  kilometersDriven Int? // odometer reading on intake (GarageBuddy Job.KilometersDriven)
+  startedAt      DateTime? // work started (GarageBuddy Job.StartedOn)
+  completedAt    DateTime? // work completed (GarageBuddy Job.CompletedOn)
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
 
@@ -242,6 +301,7 @@ model Booking {
   purchaseOrders PurchaseOrder[]
   allocations    PartAllocation[]
   issues         Issue[]
+  documents      BookingDocument[]
   notifications  Notification[]
   callLogs       CallLog[]
   aiTasks        AiTask[]
@@ -300,13 +360,30 @@ model EstimateItem {
   kind            EstimateItemKind
   name            String
   qty             Int              @default(1)
-  unitCost        Int // whole PKR
+  unitCost        Int // whole PKR (migrates to pesewas with the GHS money step)
   inventoryItemId String? // PART lines link to shop inventory so shortages are computed automatically
+  description     String?
+  discount        Int              @default(0) // pesewas, total for the line
+  costPrice       Int? // pesewas per unit, what the shop paid (margin reporting)
+  warrantyUntil   DateTime?
 
   estimate      Estimate       @relation(fields: [estimateId], references: [id], onDelete: Cascade)
   inventoryItem InventoryItem? @relation(fields: [inventoryItemId], references: [id])
 
   @@index([estimateId])
+}
+
+/// Files attached to a booking (photos, scanned forms). GarageBuddy's JobDocument.
+model BookingDocument {
+  id         String   @id @default(cuid())
+  bookingId  String
+  name       String
+  url        String
+  createdAt  DateTime @default(now())
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId])
 }
 
 // ---------------------------------------------------------------------------

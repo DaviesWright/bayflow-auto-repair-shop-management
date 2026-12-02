@@ -18,6 +18,7 @@ import { loadActor } from "../src/server/services/common";
 import { createBooking } from "../src/server/services/bookings";
 import * as wf from "../src/server/services/workflow";
 import * as parts from "../src/server/services/parts";
+import { seedVehicleCatalog } from "./seed-vehicle-catalog";
 
 const DEMO_PASSWORD = "password123";
 
@@ -45,7 +46,12 @@ const SHOPS: ShopDef[] = [
     description: "Family-run since 1998. Japanese and Korean specialists, same-day diagnostics.",
     rating: 4.8,
     owner: "fatima",
-    staff: { SERVICE_ADVISOR: "Bilal Ahmed", TECHNICIAN: "Imran Malik", QC: "Sara Javed", PARTS: "Usman Tariq" },
+    staff: {
+      SERVICE_ADVISOR: "Bilal Ahmed",
+      TECHNICIAN: "Imran Malik",
+      QC: "Sara Javed",
+      PARTS: "Usman Tariq",
+    },
   },
   {
     id: "shop_karachi",
@@ -57,7 +63,12 @@ const SHOPS: ShopDef[] = [
     description: "Full-service workshop with a dedicated AC and electrical bay.",
     rating: 4.6,
     owner: "fatima",
-    staff: { SERVICE_ADVISOR: "Ayesha Siddiqui", TECHNICIAN: "Kamran Ali", QC: "Hina Shah", PARTS: "Tariq Mehmood" },
+    staff: {
+      SERVICE_ADVISOR: "Ayesha Siddiqui",
+      TECHNICIAN: "Kamran Ali",
+      QC: "Hina Shah",
+      PARTS: "Tariq Mehmood",
+    },
   },
   {
     id: "shop_islamabad",
@@ -66,10 +77,16 @@ const SHOPS: ShopDef[] = [
     address: "8 Jinnah Avenue, Blue Area",
     city: "Islamabad",
     phone: "+92 51 444 555 666",
-    description: "Dealer-trained technicians, genuine parts, and a proper road-test after every job.",
+    description:
+      "Dealer-trained technicians, genuine parts, and a proper road-test after every job.",
     rating: 4.7,
     owner: "fatima",
-    staff: { SERVICE_ADVISOR: "Zain Abbas", TECHNICIAN: "Omar Farooq", QC: "Nadia Hussain", PARTS: "Faisal Iqbal" },
+    staff: {
+      SERVICE_ADVISOR: "Zain Abbas",
+      TECHNICIAN: "Omar Farooq",
+      QC: "Nadia Hussain",
+      PARTS: "Faisal Iqbal",
+    },
   },
   {
     id: "shop_rawalpindi",
@@ -81,7 +98,12 @@ const SHOPS: ShopDef[] = [
     description: "Tyres, alignment and tune-ups while you wait.",
     rating: 4.5,
     owner: "hamza",
-    staff: { SERVICE_ADVISOR: "Asad Mirza", TECHNICIAN: "Waqas Butt", QC: "Mehwish Raza", PARTS: "Danish Khan" },
+    staff: {
+      SERVICE_ADVISOR: "Asad Mirza",
+      TECHNICIAN: "Waqas Butt",
+      QC: "Mehwish Raza",
+      PARTS: "Danish Khan",
+    },
   },
   {
     id: "shop_faisalabad",
@@ -93,7 +115,12 @@ const SHOPS: ShopDef[] = [
     description: "Engine, gearbox and suspension work with transparent itemised estimates.",
     rating: 4.4,
     owner: "hamza",
-    staff: { SERVICE_ADVISOR: "Hira Naveed", TECHNICIAN: "Shahid Akram", QC: "Rabia Anwar", PARTS: "Naveed Aslam" },
+    staff: {
+      SERVICE_ADVISOR: "Hira Naveed",
+      TECHNICIAN: "Shahid Akram",
+      QC: "Rabia Anwar",
+      PARTS: "Naveed Aslam",
+    },
   },
 ];
 
@@ -114,12 +141,48 @@ const ROLE_PREFIX: Record<StaffRole, string> = {
 };
 
 const SERVICES = [
-  { key: "oil", name: "Oil change", description: "Engine oil and filter replacement", durationMin: 45, basePrice: 5000 },
-  { key: "brakes", name: "Brake inspection", description: "Pads, discs and fluid check", durationMin: 60, basePrice: 3000 },
-  { key: "cel", name: "Check engine light", description: "OBD diagnostic scan and report", durationMin: 60, basePrice: 2500 },
-  { key: "tires", name: "Tire rotation", description: "Rotate, balance and pressure check", durationMin: 45, basePrice: 2000 },
-  { key: "ac", name: "AC service", description: "Gas top-up, leak test and cabin filter", durationMin: 90, basePrice: 6500 },
-  { key: "general", name: "General inspection", description: "Not sure what's wrong? We'll find it", durationMin: 60, basePrice: 1500 },
+  {
+    key: "oil",
+    name: "Oil change",
+    description: "Engine oil and filter replacement",
+    durationMin: 45,
+    basePrice: 5000,
+  },
+  {
+    key: "brakes",
+    name: "Brake inspection",
+    description: "Pads, discs and fluid check",
+    durationMin: 60,
+    basePrice: 3000,
+  },
+  {
+    key: "cel",
+    name: "Check engine light",
+    description: "OBD diagnostic scan and report",
+    durationMin: 60,
+    basePrice: 2500,
+  },
+  {
+    key: "tires",
+    name: "Tire rotation",
+    description: "Rotate, balance and pressure check",
+    durationMin: 45,
+    basePrice: 2000,
+  },
+  {
+    key: "ac",
+    name: "AC service",
+    description: "Gas top-up, leak test and cabin filter",
+    durationMin: 90,
+    basePrice: 6500,
+  },
+  {
+    key: "general",
+    name: "General inspection",
+    description: "Not sure what's wrong? We'll find it",
+    durationMin: 60,
+    basePrice: 1500,
+  },
 ];
 
 const INVENTORY = [
@@ -157,6 +220,9 @@ function openDay(offset: number) {
 const at = (day: string, hhmm: string) => shopTime(day, hhmm).toISOString();
 
 async function main() {
+  const catalog = await seedVehicleCatalog(prisma);
+  console.log("vehicle catalog:", catalog);
+
   const hash = await bcrypt.hash(DEMO_PASSWORD, 10);
 
   // --- Owners & customers -------------------------------------------------
@@ -215,11 +281,19 @@ async function main() {
       slotCapacity: 2,
       ownerId: owners[def.owner],
     };
-    await prisma.shop.upsert({ where: { id: shopId }, update: shopData, create: { id: shopId, ...shopData } });
+    await prisma.shop.upsert({
+      where: { id: shopId },
+      update: shopData,
+      create: { id: shopId, ...shopData },
+    });
 
     staffIds[def.id] = {} as Record<StaffRole, string>;
     for (const role of Object.keys(def.staff) as StaffRole[]) {
-      const u = await upsertUser(`${ROLE_PREFIX[role]}.${def.slug}@bayflow.test`, def.staff[role], hash);
+      const u = await upsertUser(
+        `${ROLE_PREFIX[role]}.${def.slug}@bayflow.test`,
+        def.staff[role],
+        hash,
+      );
       staffIds[def.id][role] = u.id;
       await prisma.membership.upsert({
         where: { userId_shopId_role: { userId: u.id, shopId, role } },
@@ -232,7 +306,10 @@ async function main() {
     serviceIdOf[def.id] = {};
     for (const s of SERVICES) {
       const { key, ...data } = s;
-      const found = await prisma.service.findFirst({ where: { shopId, name: s.name }, select: { id: true } });
+      const found = await prisma.service.findFirst({
+        where: { shopId, name: s.name },
+        select: { id: true },
+      });
       const svc = found
         ? await prisma.service.update({ where: { id: found.id }, data: { ...data, active: true } })
         : await prisma.service.create({ data: { ...data, shopId } });
@@ -268,9 +345,9 @@ async function main() {
   ]);
   const actorOf = (userId: string) => loadActor(userId, L);
   const inv = Object.fromEntries(
-    (await prisma.inventoryItem.findMany({ where: { shopId: L }, select: { id: true, sku: true } })).map(
-      (i) => [i.sku, i.id],
-    ),
+    (
+      await prisma.inventoryItem.findMany({ where: { shopId: L }, select: { id: true, sku: true } })
+    ).map((i) => [i.sku, i.id]),
   );
   const d1 = openDay(0);
   const d2 = openDay(1);
@@ -280,7 +357,14 @@ async function main() {
     services: string[],
     problems: string,
     startsAt: string,
-    vehicle: { plate: string; make: string; model: string; year: number; color?: string; mileage?: number },
+    vehicle: {
+      plate: string;
+      make: string;
+      model: string;
+      year: number;
+      color?: string;
+      mileage?: number;
+    },
   ) =>
     createBooking({
       shopId: L,
@@ -298,7 +382,14 @@ async function main() {
     ["cel", "oil"],
     "Light came on yesterday, car vibrates at idle.",
     at(d1, "10:00"),
-    { plate: "LEA-1234", make: "Honda", model: "Civic", year: 2016, color: "White", mileage: 98000 },
+    {
+      plate: "LEA-1234",
+      make: "Honda",
+      model: "Civic",
+      year: 2016,
+      color: "White",
+      mileage: 98000,
+    },
   );
   const civicRef = { shopId: L, bookingId: civic.id };
   await wf.confirmBooking(sa, { ...civicRef, technicianId: team.TECHNICIAN });
@@ -325,22 +416,34 @@ async function main() {
   });
 
   // 2) Brand-new booking waiting for the advisor.
-  await book(sana.id, ["brakes"], "Squealing when braking, worse in the morning.", at(d1, "11:00"), {
-    plate: "LED-4521",
-    make: "Toyota",
-    model: "Corolla",
-    year: 2019,
-    color: "Silver",
-  });
+  await book(
+    sana.id,
+    ["brakes"],
+    "Squealing when braking, worse in the morning.",
+    at(d1, "11:00"),
+    {
+      plate: "LED-4521",
+      make: "Toyota",
+      model: "Corolla",
+      year: 2019,
+      color: "Silver",
+    },
+  );
 
   // 3) Assigned to Imran, waiting for him to start the inspection.
-  const city = await book(ali.id, ["general"], "Rattle from the front left over bumps.", at(d1, "12:00"), {
-    plate: "LEB-7781",
-    make: "Honda",
-    model: "City",
-    year: 2018,
-    color: "Grey",
-  });
+  const city = await book(
+    ali.id,
+    ["general"],
+    "Rattle from the front left over bumps.",
+    at(d1, "12:00"),
+    {
+      plate: "LEB-7781",
+      make: "Honda",
+      model: "City",
+      year: 2018,
+      color: "Grey",
+    },
+  );
   await wf.confirmBooking(sa, { shopId: L, bookingId: city.id, technicianId: team.TECHNICIAN });
 
   // 4) Brake job in QC — Sara can pick it from the queue (and fail it to show the loop).
@@ -403,7 +506,14 @@ async function main() {
     problems: "Routine service.",
     startsAt: at(d1, "10:00"),
     customer: { kind: "session", userId: ahmed.id },
-    vehicle: { kind: "existing", vehicleId: (await prisma.vehicle.findFirstOrThrow({ where: { customerId: ahmed.id, plate: "LEA-1234" } })).id },
+    vehicle: {
+      kind: "existing",
+      vehicleId: (
+        await prisma.vehicle.findFirstOrThrow({
+          where: { customerId: ahmed.id, plate: "LEA-1234" },
+        })
+      ).id,
+    },
   });
 
   console.log(`\n✅ Seed complete — ${SHOPS.length} shops, 5 Lahore demo bookings + 1 in Karachi.`);
